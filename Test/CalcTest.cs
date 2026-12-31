@@ -71,6 +71,44 @@ public class CalcTypingTest
 }
 
 [TestClass]
+public class CalcRoundTripTest
+{
+    //少額をコインに換算して戻しても金額が変わらない
+    [TestMethod]
+    public void TestSmallAmount()
+    {
+        var yen = new Asset("jpy", "円", "日本円", "", 1);
+        var btc = new Asset("btc", "BTC", "Bitcoin", "", 8046178);
+        var calc = new Calc();
+
+        calc.Change(yen.Convert(1, btc));
+        calc.Change(btc.Convert(calc.CurrentNumber, yen));
+
+        Assert.AreEqual(1m, Math.Round(calc.CurrentNumber, 4));
+    }
+
+    [TestMethod]
+    public void TestPlusMinusAfterNegativeResult()
+    {
+        var calc = new Calc();
+        foreach (var str in new[] { "3", "-", "8", "=", "±" }) calc.Input(str);
+
+        Assert.AreEqual(5m, calc.CurrentNumber);
+    }
+
+    [TestMethod]
+    public void TestPlusMinusAfterNegativeChange()
+    {
+        var calc = new Calc();
+        calc.Change(-5);
+        calc.Input("±");
+
+        Assert.AreEqual(5m, calc.CurrentNumber);
+        Assert.AreEqual("", calc.Typing);
+    }
+}
+
+[TestClass]
 public class MarketTest
 {
     //1BTCがその通貨でいくらか、から「1単位が何円か」を作る

@@ -67,7 +67,12 @@
                 <input type="search" placeholder="名前や記号で探す" aria-label="コインを探す" @bind="search" @bind:event="oninput" />
             </div>
             <p class="updated">
+                @if (stale)
+                {
+                    <span class="error">価格を更新できませんでした。</span>
+                }
                 @fetchedAt.ToString("M/d HH:mm") 取得
+                <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>
                 <button type="button" class="reload" disabled="@loading" @onclick="LoadAsync">更新</button>
             </p>
             <ul>
@@ -97,8 +102,13 @@
 </main>
 
 <footer>
-    価格: <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>
-    ・<a href="https://github.com/binnmti/CryptoCalc" target="_blank" rel="noopener">GitHub</a>
+    <details>
+        <summary>ご利用にあたって</summary>
+        <p>価格はCoinGecko APIから取得した参考値で、投資の助言ではありません。価格は大きく変動します。</p>
+        <p>このサイトの利用によって生じた損害について、作者とCoinGeckoは責任を負いません。CoinGecko APIと価格データはCoinGeckoのものです。</p>
+        <p>このサイトは個人情報を集めません。表示する通貨と前回の価格をブラウザ内に保存するだけです。価格の取得ではお使いのブラウザがCoinGeckoに直接接続し、ページはGitHub Pagesで配信しています。</p>
+    </details>
+    <a href="https://github.com/binnmti/CryptoCalc" target="_blank" rel="noopener">GitHub</a>
     ・<a href="https://x.com/moririring" target="_blank" rel="noopener">@@moririring</a>
     ・<a href="https://binnmti.net/">binnmti.net</a>
 </footer>
@@ -122,6 +132,7 @@
     private string search = "";
     private string error = "";
     private bool loading;
+    private bool stale;
     private DateTime fetchedAt;
     private DotNetObjectReference<App>? self;
 
@@ -155,7 +166,7 @@
     private async Task LoadAsync()
     {
         loading = true;
-        error = "";
+        stale = false;
         try
         {
             prices = await Market.GetAsync(Http);
@@ -167,9 +178,10 @@
             //CoinGeckoの無料枠は短時間に何度も呼ぶと断られるので、前に取った価格を使う
             if (prices is null && await JS.InvokeAsync<string?>("localStorage.getItem", "prices") is { } json)
             {
-                (fetchedAt, prices) = JsonSerializer.Deserialize<Cache>(json)!;
+                var cache = JsonSerializer.Deserialize<Cache>(json)!;
+                if (DateTime.Now - cache.At < TimeSpan.FromHours(24)) (fetchedAt, prices) = cache;
             }
-            if (prices is not null) error = "価格を更新できませんでした。少し待ってからもう一度";
+            stale = true;
         }
         if (prices is not null)
         {

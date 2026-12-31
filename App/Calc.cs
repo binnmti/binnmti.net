@@ -55,7 +55,7 @@ public class Calc
     /// <param name="value"></param>
     public void Change(decimal value)
     {
-        var number = Math.Round(value, 8).ToString();
+        var number = Math.Round(value, 12).ToString();
         InputValueList.Clear();
         InputValueList.Add(number);
         CurrentNumber = ToCurrentNumber(InputValueList);
@@ -97,7 +97,8 @@ public class Calc
         {
             InputValueList.Clear();
         }
-        isConverted = false;
+        //換算した金額の±は、打ち直しのまま符号だけ変える
+        if (value != PramaiSymbol) isConverted = false;
 
         //小数点は1つの数字に1回だけ
         if (value == "." && CurrentInput().Contains('.'))
@@ -181,8 +182,12 @@ public class Calc
     }
 
     //数字を一文字ずつのstringにして返す
+    //負の号は演算子の「-」と混ざるので「±」にする
     private static IEnumerable<string> ToStrings(decimal currentNumber)
-        => currentNumber.ToString().Select(x => x.ToString());
+    {
+        var digits = Math.Abs(currentNumber).ToString().Select(x => x.ToString());
+        return currentNumber < 0 ? digits.Append(PramaiSymbol) : digits;
+    }
 
     private static bool IsEmpty(string numberAndPramai) => numberAndPramai == "";
 
