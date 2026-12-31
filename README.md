@@ -1,11 +1,11 @@
-# [CryptoCalc](https://cryptocalc.azurewebsites.net/)
-[![build](https://github.com/binnmti/cryptoCalc/actions/workflows/CryptoCalc.yml/badge.svg)](https://github.com/binnmti/CryptoCalc/actions/workflows/CryptoCalc.yml)
+# CryptoCalc
 
-## CryptoCalc‚Æ‚Í
-![CryptoCalc](img/crypto.png)
+ä»®æƒ³é€šè²¨ã¨æ³•å®šé€šè²¨ã‚’æ›ç®—ã§ãã‚‹é›»å“ã€‚https://cryptocalc.binnmti.net
 
-- [CryptoCalc](https://cryptocalc.azurewebsites.net)‚ÍA‰¼‘z’Ê‰İ‚É“Á‰¿‚µ‚½“d‘ì
-- “d‘ì‚É“ü—Í‚µ‚½”š‚ğ‰¼‘z’Ê‰İ‚ÌƒŒ[ƒg‚Æ‚µ‚Ä•\¦o—ˆ‚é
-- ƒŒ[ƒg‚Í1“ú1‰ñ©“®XV
-- ‘Î‰‚µ‚Ä‚¢‚é‰¼‘z’Ê‰İ‚Í3500í—ŞˆÈã
-- ‘Î‰‚µ‚Ä‚¢‚é–@’è’Ê‰İ‚Í40í—ŞˆÈã
+- Blazor WebAssembly ã ã‘ã§å‹•ãï¼ˆã‚µãƒ¼ãƒãƒ¼ã¨DBã¯ãªã„ï¼‰
+- ä¾¡æ ¼ã¯ç”»é¢ã‚’é–‹ã„ãŸã¨ãã« [CoinGecko](https://www.coingecko.com/) ã‹ã‚‰å–ã‚‹ï¼ˆæ™‚ä¾¡ç·é¡ã®ä¸Šä½250ä»¶ï¼‰
+
+```
+dotnet test Test
+dotnet run --project App
+```

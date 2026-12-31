@@ -1,3 +1,0 @@
-dotnet ef migrations remove --project  .\CryptoCalc\Server
-dotnet ef migrations add AddTime --project .\CryptoCalc\Server
-dotnet ef database update --project .\CryptoCalc\Server

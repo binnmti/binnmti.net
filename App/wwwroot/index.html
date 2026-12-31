@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CryptoCalc — 仮想通貨電卓</title>
+    <meta name="description" content="仮想通貨と法定通貨を換算できる電卓" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CryptoCalc" />
+    <meta property="og:description" content="仮想通貨と法定通貨を換算できる電卓" />
+    <base href="/" />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="preload" id="webassembly" />
+    <script type="importmap"></script>
+</head>
+<body>
+    <div id="app"><p class="status">読み込んでいます…</p></div>
+    <script>
+        const keys = { '/': '÷', '*': '×', '-': '-', '+': '+', '.': '.', '=': '=', Enter: '=', Backspace: '☒', Delete: '☒', Escape: 'C', c: 'C', C: 'C' };
+        function listenKeys(app) {
+            document.addEventListener('keydown', e => {
+                if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input, select')) return;
+                // ボタンにフォーカスがあるときのEnterは、そのボタンを押す操作にする
+                if (e.key === 'Enter' && e.target.matches('button')) return;
+                const key = /^[0-9]$/.test(e.key) ? e.key : keys[e.key];
+                if (!key) return;
+                e.preventDefault();
+                app.invokeMethodAsync('OnKey', key);
+            });
+        }
+    </script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+</html>
