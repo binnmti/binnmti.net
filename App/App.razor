@@ -113,6 +113,8 @@
         "0", ".", "=",
     ];
 
+    private record Cache(DateTime At, Market.Prices Prices);
+
     private readonly Calc calc = new();
     private Market.Prices? prices;
     private Asset? current;
@@ -158,13 +160,21 @@
         {
             prices = await Market.GetAsync(Http);
             fetchedAt = DateTime.Now;
+            await JS.InvokeVoidAsync("localStorage.setItem", "prices", JsonSerializer.Serialize(new Cache(fetchedAt, prices)));
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException)
+        {
+            //CoinGeckoの無料枠は短時間に何度も呼ぶと断られるので、前に取った価格を使う
+            if (prices is null && await JS.InvokeAsync<string?>("localStorage.getItem", "prices") is { } json)
+            {
+                (fetchedAt, prices) = JsonSerializer.Deserialize<Cache>(json)!;
+            }
+            if (prices is not null) error = "価格を更新できませんでした。少し待ってからもう一度";
+        }
+        if (prices is not null)
+        {
             if (Legal is null) legalId = "legal-JPY";
             current = prices.Currencies.Concat(prices.Coins).FirstOrDefault(x => x.Id == current?.Id) ?? Legal;
-        }
-        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException)
-        {
-            //CoinGeckoの無料枠は短時間に何度も呼ぶと断られる
-            if (prices is not null) error = "更新できませんでした。少し待ってからもう一度";
         }
         loading = false;
     }
