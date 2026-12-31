@@ -157,8 +157,8 @@ public class Calc
 
     private static string ToString(List<(decimal, string)> calcItem, string numberAndPramai)
     {
-        var numberAndSymbol = string.Concat(calcItem.Select(x => x.Item1 + x.Item2));
-        var lastNumber = IsEmpty(numberAndPramai) ? "" : ToNumber(numberAndPramai).ToString();
+        var numberAndSymbol = string.Concat(calcItem.Select(x => Format.Amount(x.Item1) + x.Item2));
+        var lastNumber = IsEmpty(numberAndPramai) ? "" : Format.Amount(ToNumber(numberAndPramai));
         return numberAndSymbol + lastNumber;
     }
 
