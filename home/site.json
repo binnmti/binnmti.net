@@ -1,5 +1,5 @@
 {
   "url": "https://binnmti.net",
-  "build": "node build.js",
+  "build": "node --test && node build.js",
   "output": "dist"
 }

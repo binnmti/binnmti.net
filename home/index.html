@@ -9,6 +9,7 @@
 <meta property="og:description" content="ゲーム開発出身のプログラマー、松井敏のプロフィール。作ったもの、活動、経歴。">
 <meta property="og:url" content="https://binnmti.net/">
 <meta name="description" content="ゲーム開発出身のプログラマー、松井敏のプロフィール。作ったもの、活動、経歴。">
+<link rel="icon" href="img/icon.png">
 <style>
 :root { --bg: #0b0e14; --panel: #131823; --line: #232b3b; --fg: #e6e9ef; --sub: #98a2b3; --accent: #5ee6a8; --mono: ui-monospace, "Cascadia Code", Consolas, monospace }
 * { box-sizing: border-box; margin: 0; padding: 0 }
@@ -18,7 +19,7 @@ a { color: inherit; text-decoration: none }
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px }
 
 header { position: relative; overflow: hidden; border-bottom: 1px solid var(--line) }
-canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+header canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 header .wrap { position: relative; padding-top: 24px; padding-bottom: 80px }
 nav { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: flex-end; font: 14px var(--mono); color: var(--sub) }
 nav a:hover { color: var(--accent) }
@@ -27,6 +28,9 @@ nav a:hover { color: var(--accent) }
 h1 { font-size: clamp(44px, 10vw, 80px); line-height: 1.15; letter-spacing: .02em; margin: 8px 0 }
 h1 small { display: block; font: 18px var(--mono); color: var(--sub) }
 .lead { font-size: clamp(18px, 3vw, 24px); max-width: 30em; margin-top: 24px }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
+.circles { border-bottom: 2px dotted var(--accent) }
+.circles:hover, .secret:hover { color: var(--accent) }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; list-style: none }
 .chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 2px 14px; font-size: 13px }
 
@@ -55,6 +59,12 @@ h4 { font-size: 18px; margin: 48px 0 12px }
 .links a { border: 1px solid var(--line); border-radius: 8px; padding: 8px 18px; font: 14px var(--mono) }
 .links a:hover { border-color: var(--accent); color: var(--accent) }
 .mail { display: inline-block; font-size: clamp(20px, 5vw, 32px); margin-bottom: 24px; border-bottom: 2px solid var(--accent) }
+dialog { margin: auto; padding: 16px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 12px }
+dialog::backdrop { background: rgb(0 0 0 / .7) }
+dialog p { font-size: 13px; color: var(--sub) }
+dialog canvas { display: block; width: min(450px, 100vw - 72px, 75dvh - 135px); margin: 8px auto; outline: 0 }
+.keys { display: flex; gap: 8px }
+.keys button { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 8px; touch-action: manipulation }
 footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--sub) }
 @media (max-width: 560px) { .card { width: 100% } .history li { grid-template-columns: 1fr } .me { margin-top: 40px } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .card { transition: none } }
@@ -69,7 +79,7 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <img class="me" src="img/me.jpg" alt="松井敏の似顔絵">
 <p class="kicker">&gt; hello, world</p>
 <h1>松井 敏<small>Bin Matsui / @binnmti</small></h1>
-<p class="lead">21歳でプログラムを習い始め、画面を円だらけにしたのが面白すぎて、以来プログラマーです。</p>
+<p class="lead">21歳でプログラムを習い始め、<button class="circles">画面を円だらけにした</button>のが面白すぎて、以来プログラマーです。</p>
 <ul class="chips">
 <li>ゲーム開発</li><li>C++ / C#</li><li>ツール開発</li><li>CI/CD・自動化</li><li>SRE</li><li>技術書共著</li><li>Microsoft MVP</li>
 </ul>
@@ -84,7 +94,7 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <div class="cards">
 <!-- works -->
 </div>
-<h4>仕事で関わったゲーム（抜粋）</h4>
+<h4>開発に携わったゲーム（抜粋）</h4>
 <ul class="games">
 <li><a href="https://www.konami.com/pawa/2016/">実況パワフルプロ野球（2011〜2016）</a></li>
 <li><a href="https://www.konami.com/pawa/app/">実況パワフルプロ野球（スマートフォン版）</a></li>
@@ -112,8 +122,8 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <li><time>2026 –</time><div>大阪大学 量子情報・量子生命研究センター<span>特任研究員</span></div></li>
 <li><time>2025 – 2026</time><div>個人事業主<span>SRE、C#、AIエージェントの開発</span></div></li>
 <li><time>2015 – 2024</time><div>Codeer<span>C++・C#の開発とテスト、テクニカルマネージャー</span></div></li>
-<li><time>2005 – 2015</time><div>コナミデジタルエンタテインメント<span>『実況パワフルプロ野球』『プロ野球スピリッツ』などの開発支援、ツール、自動化</span></div></li>
-<li><time>1999 – 2005</time><div>トーセ、クライマックス<span>ゲームプログラマー</span></div></li>
+<li><time>2005 – 2015</time><div>コナミデジタルエンタテインメント<span>『実況パワフルプロ野球』『プロ野球スピリッツ』などのゲーム開発。開発ツールの制作と自動化も担当</span></div></li>
+<li><time>1999 – 2005</time><div>トーセ、クライマックス<span><button class="secret">ゲームプログラマー</button></span></div></li>
 </ul>
 <p style="margin-top:16px"><a href="https://binnmti.github.io/resume/">詳しい経歴（レジュメ） →</a></p>
 </section>
@@ -134,35 +144,52 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <footer>© 2026 binnmti</footer>
 </main>
 
+<dialog aria-label="落ちものパズル">
+<p>ゲーム会社に入って、最初に作ったゲーム。</p>
+<canvas width="450" height="600" tabindex="-1" autofocus></canvas>
+<div class="keys">
+<button data-key="ArrowLeft" aria-label="左へ">←</button><button data-key="ArrowRight" aria-label="右へ">→</button><button data-key="ArrowUp" aria-label="回す">↻</button><button data-key="ArrowDown" aria-label="下へ">↓</button><button data-key=" " aria-label="落とす">⤓</button><button class="close" aria-label="閉じる">×</button>
+</div>
+</dialog>
+
 <script>
 // ヒーローの円
 const canvas = document.querySelector("canvas");
 const g = canvas.getContext("2d");
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let w, h;
+let w, h, timer;
 
-function circle() {
-  const x = w * (0.35 + Math.random() * 0.7), y = Math.random() * h;
-  g.strokeStyle = `hsl(${140 + Math.random() * 90} 80% 62% / ${0.08 + 0.3 * x / w})`;
+function circle(left, alpha) {
+  const x = w * (left + Math.random() * (1.05 - left)), y = Math.random() * h;
+  g.strokeStyle = `hsl(${140 + Math.random() * 90} 80% 62% / ${alpha + 0.3 * x / w})`;
   g.beginPath();
   g.arc(x, y, 6 + Math.random() * 60, 0, Math.PI * 2);
   g.stroke();
 }
 
-function draw() {
+function clear() {
+  clearInterval(timer);
   w = canvas.width = canvas.clientWidth;
   h = canvas.height = canvas.clientHeight;
-  clearInterval(draw.timer);
-  let n = 0;
-  const max = Math.min(90, w / 12);
-  if (still) while (n++ < max) circle();
-  else draw.timer = setInterval(() => ++n < max ? circle() : clearInterval(draw.timer), 30);
 }
 
 let width = 0;
 new ResizeObserver(() => {
-  if (canvas.clientWidth !== width) { width = canvas.clientWidth; draw(); }
+  if (canvas.clientWidth === width) return;
+  width = canvas.clientWidth;
+  clear();
+  for (let n = Math.min(90, w / 12); n > 0; n--) circle(0.35, 0.08);
 }).observe(canvas);
+
+// 初めて書いたプログラムのように、黒い画面へ1つずつ描く
+document.querySelector(".circles").onclick = () => {
+  clear();
+  let n = Math.min(240, w / 4);
+  timer = setInterval(() => n-- > 0 ? circle(0, 0.2) : clearInterval(timer), 50);
+};
+
+const dialog = document.querySelector("dialog");
+document.querySelector(".secret").onclick = async () => (await import("./blocks.js")).play(dialog);
+dialog.querySelector(".close").onclick = () => dialog.close();
 </script>
 </body>
 </html>

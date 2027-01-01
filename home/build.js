@@ -8,5 +8,5 @@ const card = x => `<a class="card" href="${x.url}"><img src="${x.image}" alt="" 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
 cpSync('img', 'dist/img', { recursive: true });
-for (const file of ['robots.txt', 'sitemap.xml']) cpSync(file, `dist/${file}`);
+for (const file of ['robots.txt', 'sitemap.xml', 'blocks.js']) cpSync(file, `dist/${file}`);
 writeFileSync('dist/index.html', readFileSync('index.html', 'utf8').replace('<!-- works -->', cards(works, sites).map(card).join('\n')));
