@@ -6,9 +6,9 @@
 <title>松井敏（binnmti） — プログラマー</title>
 <link rel="canonical" href="https://binnmti.net/">
 <meta property="og:title" content="松井敏（binnmti）">
-<meta property="og:description" content="ゲーム開発出身のプログラマー、松井敏のプロフィール。開発に携わったゲーム、活動、経歴と、個人で作ったもの。">
+<meta property="og:description" content="ゲーム開発出身のプログラマー、松井敏のプロフィール。開発に携わったゲーム、共著の技術書、登壇、経歴と、個人で作ったもの。">
 <meta property="og:url" content="https://binnmti.net/">
-<meta name="description" content="ゲーム開発出身のプログラマー、松井敏のプロフィール。開発に携わったゲーム、活動、経歴と、個人で作ったもの。">
+<meta name="description" content="ゲーム開発出身のプログラマー、松井敏のプロフィール。開発に携わったゲーム、共著の技術書、登壇、経歴と、個人で作ったもの。">
 <link rel="icon" href="img/icon.png">
 <style>
 :root { --bg: #0b0e14; --panel: #131823; --line: #232b3b; --fg: #e6e9ef; --sub: #98a2b3; --accent: #5ee6a8; --mono: ui-monospace, "Cascadia Code", Consolas, monospace }
@@ -51,9 +51,23 @@ a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: tra
 .card p { color: var(--sub); font-size: 14px; margin: 8px 0 16px }
 .card code { margin-top: auto; font: 12px var(--mono); color: var(--accent) }
 .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; list-style: none }
-.games li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 14px; color: var(--sub) }
-.games b { display: block; font-size: 16px; color: var(--fg) }
+.games li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-size: 14px; color: var(--sub) }
+.games b { display: block; margin-bottom: 4px; font-size: 19px; color: var(--fg) }
 .games a::after { content: " →"; color: var(--accent) }
+.games a:hover, .talks a:hover { color: var(--accent) }
+.feature { display: block; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 24px 28px }
+.feature:hover { border-color: var(--accent) }
+.feature b { display: block; font-size: clamp(22px, 4vw, 30px); line-height: 1.4 }
+.feature p { color: var(--sub); font-size: 14px; margin: 12px 0 }
+.feature span { color: var(--accent); font-size: 14px }
+.talks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; list-style: none }
+.talks li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; font-size: 13px; color: var(--sub) }
+.talks b { display: block; margin-top: 4px; font-size: 17px; line-height: 1.5; color: var(--fg) }
+.talks a::after { content: " →"; color: var(--accent) }
+.more { margin-top: 16px }
+.podcast { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px }
+.podcast img { display: block; width: 100%; height: auto; border-radius: 8px }
+.podcast p { margin-bottom: 20px }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; list-style: none }
 .stats li { border-left: 2px solid var(--accent); padding-left: 16px; font-size: 14px; color: var(--sub) }
 .stats b { display: block; font-size: 22px; color: var(--fg) }
@@ -63,7 +77,9 @@ a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: tra
 .history span { display: block; font-size: 14px; color: var(--sub) }
 .links { display: flex; flex-wrap: wrap; gap: 8px }
 .links a { border: 1px solid var(--line); border-radius: 8px; padding: 8px 18px; font: 14px var(--mono) }
+.links .listen { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700 }
 .links a:hover { border-color: var(--accent); color: var(--accent) }
+.links .listen:hover { color: var(--bg); opacity: .85 }
 .mail { display: inline-block; font-size: clamp(20px, 5vw, 32px); margin-bottom: 24px; border-bottom: 2px solid var(--accent) }
 dialog { margin: auto; padding: 16px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 12px }
 dialog::backdrop { background: rgb(0 0 0 / .7) }
@@ -76,7 +92,7 @@ dialog canvas { display: block; width: min(450px, 100vw - 72px, 75dvh - 155px); 
 .keys button { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 6px 0; font-size: 12px; touch-action: manipulation }
 .keys kbd { display: block; font: 14px/1.6 var(--mono); color: var(--accent) }
 footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--sub) }
-@media (max-width: 560px) { .card { width: 100% } .history li { grid-template-columns: 1fr } }
+@media (max-width: 560px) { .podcast { grid-template-columns: 1fr } .card { width: 100% } .history li { grid-template-columns: 1fr } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .card { transition: none } }
 </style>
 </head>
@@ -85,7 +101,7 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <header>
 <canvas aria-hidden="true"></canvas>
 <div class="wrap">
-<nav><a href="#games">games</a><a href="#activity">activity</a><a href="#career">career</a><a href="#contact">contact</a></nav>
+<nav><a href="#games">games</a><a href="#book">book</a><a href="#talks">talks</a><a href="#career">career</a><a href="#podcast">podcast</a><a href="#contact">contact</a></nav>
 <img class="me" src="img/me.jpg" alt="松井敏の似顔絵">
 <p class="kicker">&gt; hello, world</p>
 <h1>松井 敏<small>Bin Matsui / @binnmti</small></h1>
@@ -110,14 +126,35 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 </ul>
 </section>
 
+<section id="book">
+<h2>// book</h2>
+<h3 class="title">書いた本</h3>
+<a class="feature" href="https://www.amazon.co.jp/Unity5-3D%E3%82%B2%E3%83%BC%E3%83%A0%E9%96%8B%E7%99%BA%E8%AC%9B%E5%BA%A7-%E3%83%A6%E3%83%8B%E3%83%86%E3%82%A3%E3%81%A1%E3%82%83%E3%82%93%E3%81%A7%E4%BD%9C%E3%82%8B%E6%9C%AC%E6%A0%BC%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B2%E3%83%BC%E3%83%A0-Smart-Developer/dp/4798138223/">
+<b>Unity5 3Dゲーム開発講座</b>
+ユニティちゃんで作る本格アクションゲーム
+<p>7人での共著で、C#の部分を担当しました（森理麟名義）。2015年、翔泳社。</p>
+<span>Amazonで見る →</span>
+</a>
+</section>
+
+<section id="talks">
+<h2>// talks</h2>
+<h3 class="title">登壇（抜粋）</h3>
+<ul class="talks">
+<li>CEDEC 2015<b><a href="https://cedec.cesa.or.jp/2015/session/VA/5847.html">プロ野球スピリッツ2015の3Dフォトスキャン活用事例</a></b></li>
+<li>CEDEC 2015<b><a href="https://cedec.cesa.or.jp/2015/session/PRD/5794.html">インハウス継続的インテグレーションツールによるゲーム運用全般の自動化について</a></b></li>
+<li>.NET Conf 2025 Osaka x Fukuoka x Tokyo<b><a href="https://tfsug.connpass.com/event/373801/">AIにメンタルやられた話</a></b></li>
+<li>meetup app osaka@9（2025）<b><a href="https://meetupapp.connpass.com/event/348237/">C#でC#コンパイラを作っている話</a></b></li>
+</ul>
+<p class="more"><a href="https://www.docswell.com/user/binnmti">発表資料 →</a></p>
+</section>
+
 <section id="activity">
-<h2>// activity</h2>
-<h3 class="title">活動</h3>
+<h2>// community</h2>
+<h3 class="title">コミュニティ</h3>
 <ul class="stats">
-<li><b>技術書を共著</b>『Unity5 3Dゲーム開発講座』（森理麟名義）。<br><a href="https://www.amazon.co.jp/Unity5-3D%E3%82%B2%E3%83%BC%E3%83%A0%E9%96%8B%E7%99%BA%E8%AC%9B%E5%BA%A7-%E3%83%A6%E3%83%8B%E3%83%86%E3%82%A3%E3%81%A1%E3%82%83%E3%82%93%E3%81%A7%E4%BD%9C%E3%82%8B%E6%9C%AC%E6%A0%BC%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B2%E3%83%BC%E3%83%A0-Smart-Developer/dp/4798138223/">Amazon →</a></li>
 <li><b>C#読書会 主催</b>10年で200回以上、参加者は300人超。<br><a href="https://cs-reading.connpass.com/">connpass →</a></li>
 <li><b>Microsoft MVP</b>2012年から受賞。Developer Technologies分野。</li>
-<li><b>登壇</b>CEDEC 2015ほか。CI/CD、自動化、C#の話が中心。<br><a href="https://www.docswell.com/user/binnmti">発表資料 →</a></li>
 </ul>
 </section>
 
@@ -131,12 +168,23 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <li><time>2005 – 2015</time><div>コナミデジタルエンタテインメント<span>『実況パワフルプロ野球』『プロ野球スピリッツ』などのゲーム開発。開発ツールの制作と自動化も担当</span></div></li>
 <li><time>1999 – 2005</time><div>トーセ、クライマックス<span><button class="secret">ゲームプログラマー</button></span></div></li>
 </ul>
-<p style="margin-top:16px"><a href="https://binnmti.github.io/resume/">詳しい経歴（レジュメ） →</a></p>
+<p class="more"><a href="https://binnmti.github.io/resume/">詳しい経歴（レジュメ） →</a></p>
 </section>
 
 </div>
 
 <div class="panel" id="personal">
+<section id="podcast">
+<h2>// podcast</h2>
+<h3 class="title">AIゆるめトーク</h3>
+<div class="podcast">
+<a href="https://ai-yurume-talk.binnmti.net"><img src="img/podcast.jpg" alt="AIゆるめトークのカバー" width="640" height="640"></a>
+<div>
+<!-- podcast -->
+</div>
+</div>
+</section>
+
 <section>
 <h2>// works</h2>
 <h3 class="title">個人で作ったもの</h3>
