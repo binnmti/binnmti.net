@@ -76,14 +76,15 @@ export function play(dialog) {
   const cells = (rows, px, py) => rows.forEach((row, y) => row.forEach((c, x) => {
     if (!c) return;
     g.fillStyle = colors[c];
-    g.fillRect((px + x) * size + 1, (py + y) * size + 1, size - 2, size - 2);
+    g.fillRect((px + x) * size + 2, (py + y) * size + 2, size - 4, size - 4);
   }));
 
   function tick(now) {
     if (now - last > Math.max(100, 700 - game.lines * 15)) { step(game); last = now; }
     g.clearRect(0, 0, canvas.width, canvas.height);
     g.strokeStyle = '#232b3b';
-    g.strokeRect(.5, .5, W * size, canvas.height - 1);
+    g.lineWidth = 2;
+    g.strokeRect(1, 1, W * size, canvas.height - 2);
     cells(game.board, 0, 0);
     cells(game.piece, game.x, game.y);
     g.fillStyle = '#98a2b3';
@@ -98,7 +99,7 @@ export function play(dialog) {
       g.fillStyle = '#e6e9ef';
       g.textAlign = 'center';
       g.fillText('GAME OVER', W * size / 2, size * 9.5);
-      g.fillText('↻ / ↑ で再挑戦', W * size / 2, size * 11);
+      g.fillText('↑ で再挑戦', W * size / 2, size * 11);
       g.textAlign = 'start';
     }
     frame = requestAnimationFrame(tick);
