@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>松井敏（binnmti） — プログラマー</title>
+<meta name="description" content="ゲーム開発出身のプログラマー、松井敏のプロフィール。作ったもの、活動、経歴。">
+<style>
+:root { --bg: #0b0e14; --panel: #131823; --line: #232b3b; --fg: #e6e9ef; --sub: #98a2b3; --accent: #5ee6a8; --mono: ui-monospace, "Cascadia Code", Consolas, monospace }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth }
+body { background: var(--bg); color: var(--fg); font: 16px/1.8 system-ui, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; word-break: auto-phrase }
+a { color: inherit; text-decoration: none }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 24px }
+
+header { position: relative; overflow: hidden; border-bottom: 1px solid var(--line) }
+canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+header .wrap { position: relative; padding-top: 24px; padding-bottom: 80px }
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: flex-end; font: 14px var(--mono); color: var(--sub) }
+nav a:hover { color: var(--accent) }
+.kicker { font: 14px var(--mono); color: var(--accent); margin-top: 24px }
+.me { display: block; width: 112px; height: 112px; border-radius: 50%; margin-top: 64px }
+h1 { font-size: clamp(44px, 10vw, 80px); line-height: 1.15; letter-spacing: .02em; margin: 8px 0 }
+h1 small { display: block; font: 18px var(--mono); color: var(--sub) }
+.lead { font-size: clamp(18px, 3vw, 24px); max-width: 30em; margin-top: 24px }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; list-style: none }
+.chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 2px 14px; font-size: 13px }
+
+section { padding-top: 72px }
+h2 { font: 700 14px var(--mono); color: var(--accent); margin-bottom: 8px }
+h3.title { font-size: 28px; margin-bottom: 24px }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px }
+.card { width: calc(50% - 8px); overflow: hidden; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 24px 24px; transition: border-color .2s, transform .2s }
+a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: translateY(-3px) }
+.card img { display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: 0 -24px 20px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line) }
+.card b { font-size: 19px; line-height: 1.5 }
+.card p { color: var(--sub); font-size: 14px; margin: 8px 0 16px }
+.card code { margin-top: auto; font: 12px var(--mono); color: var(--accent) }
+h4 { font-size: 18px; margin: 48px 0 12px }
+.games { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; font-size: 14px }
+.games li { border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px }
+.games a::after { content: " →"; color: var(--accent) }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; list-style: none }
+.stats li { border-left: 2px solid var(--accent); padding-left: 16px; font-size: 14px; color: var(--sub) }
+.stats b { display: block; font-size: 22px; color: var(--fg) }
+.history { list-style: none }
+.history li { display: grid; grid-template-columns: 9em 1fr; gap: 8px 16px; padding: 16px 0; border-bottom: 1px solid var(--line) }
+.history time { font: 14px/1.9 var(--mono); color: var(--sub) }
+.history span { display: block; font-size: 14px; color: var(--sub) }
+.links { display: flex; flex-wrap: wrap; gap: 8px }
+.links a { border: 1px solid var(--line); border-radius: 8px; padding: 8px 18px; font: 14px var(--mono) }
+.links a:hover { border-color: var(--accent); color: var(--accent) }
+.mail { display: inline-block; font-size: clamp(20px, 5vw, 32px); margin-bottom: 24px; border-bottom: 2px solid var(--accent) }
+footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--sub) }
+@media (max-width: 560px) { .card { width: 100% } .history li { grid-template-columns: 1fr } .me { margin-top: 40px } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .card { transition: none } }
+</style>
+</head>
+<body>
+
+<header>
+<canvas aria-hidden="true"></canvas>
+<div class="wrap">
+<nav><a href="#works">works</a><a href="#activity">activity</a><a href="#career">career</a><a href="#contact">contact</a></nav>
+<img class="me" src="img/me.jpg" alt="松井敏の似顔絵">
+<p class="kicker">&gt; hello, world</p>
+<h1>松井 敏<small>Bin Matsui / @binnmti</small></h1>
+<p class="lead">21歳でプログラムを習い始め、画面を円だらけにしたのが面白すぎて、以来プログラマーです。</p>
+<ul class="chips">
+<li>ゲーム開発</li><li>C++ / C#</li><li>ツール開発</li><li>CI/CD・自動化</li><li>SRE</li><li>技術書共著</li><li>Microsoft MVP</li>
+</ul>
+</div>
+</header>
+
+<main class="wrap">
+
+<section id="works">
+<h2>// works</h2>
+<h3 class="title">作ったもの</h3>
+<div class="cards">
+<a class="card" href="https://osyaberu.com"><img src="img/osyaberu.jpg" alt="" width="1200" height="750"><b>Osyaberu</b><p>AIキャラクターと英語で話し、あとでレポートで間違いの癖を振り返る英会話練習アプリ。ゲーム開発で身につけたUIのこだわりを詰め込んでいます。招待制のテスト中。</p><code>TypeScript · Azure</code></a>
+<a class="card" href="https://pinetree.binnmti.net"><img src="img/pinetree.jpg" alt="" width="1200" height="750"><b>Pinetree</b><p>ブラウザで使える階層型のMarkdownエディタ（ベータ版）。</p><code>C# · Blazor · Azure</code></a>
+<a class="card" href="https://cryptocalc.binnmti.net"><img src="img/cryptocalc.jpg" alt="" width="1200" height="750"><b>CryptoCalc</b><p>仮想通貨と法定通貨を換算できる電卓。サーバーなしで、ブラウザだけで動きます。</p><code>C# · Blazor · GitHub Pages</code></a>
+<a class="card" href="https://ryusui-mxs-log.binnmti.net"><img src="img/ryusui.jpg" alt="" width="1200" height="750"><b>RYUSUI'S MORNING X SAYS LOG</b><p>清涼院流水さんが毎朝Xに投稿するMXSをまとめて読み返せるサイト。</p><code>C# · Azure</code></a>
+<a class="card" href="https://ai-yurume-talk.binnmti.net"><img src="img/yurume.jpg" alt="" width="1200" height="750"><b>AIゆるめトーク</b><p>AIと開発の話をするポッドキャストと、その番組サイト。</p><code>Node.js · Azure</code></a>
+<a class="card" href="https://binnmti.github.io/lab/japan-migration/"><img src="img/map.jpg" alt="" width="1200" height="750"><b>日本全国移住計画マップ</b><p>豪雪・家賃・人口・温泉・買い物の条件を地図に重ねて、移住先の候補を絞る。</p><code>Python · GitHub Pages</code></a>
+</div>
+<h4>仕事で関わったゲーム（抜粋）</h4>
+<ul class="games">
+<li><a href="https://www.konami.com/pawa/2016/">実況パワフルプロ野球（2011〜2016）</a></li>
+<li><a href="https://www.konami.com/pawa/app/">実況パワフルプロ野球（スマートフォン版）</a></li>
+<li>プロ野球スピリッツ（2010〜2015）</li>
+<li>MLB POWER PROS</li>
+<li><a href="https://www.konami.com/games/jp/ja/products/sns_wscs/">ワールドサッカーコレクション</a></li>
+</ul>
+</section>
+
+<section id="activity">
+<h2>// activity</h2>
+<h3 class="title">活動</h3>
+<ul class="stats">
+<li><b>技術書を共著</b>『Unity5 3Dゲーム開発講座』（森理麟名義）。<br><a href="https://www.amazon.co.jp/Unity5-3D%E3%82%B2%E3%83%BC%E3%83%A0%E9%96%8B%E7%99%BA%E8%AC%9B%E5%BA%A7-%E3%83%A6%E3%83%8B%E3%83%86%E3%82%A3%E3%81%A1%E3%82%83%E3%82%93%E3%81%A7%E4%BD%9C%E3%82%8B%E6%9C%AC%E6%A0%BC%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B2%E3%83%BC%E3%83%A0-Smart-Developer/dp/4798138223/">Amazon →</a></li>
+<li><b>C#読書会 主催</b>10年で200回以上、参加者は300人超。<br><a href="https://cs-reading.connpass.com/">connpass →</a></li>
+<li><b>Microsoft MVP</b>2012年から受賞。Developer Technologies分野。</li>
+<li><b>登壇</b>CEDEC 2015ほか。CI/CD、自動化、C#の話が中心。<br><a href="https://www.docswell.com/user/binnmti">発表資料 →</a></li>
+</ul>
+</section>
+
+<section id="career">
+<h2>// career</h2>
+<h3 class="title">経歴</h3>
+<ul class="history">
+<li><time>2026 –</time><div>大阪大学 量子情報・量子生命研究センター<span>特任研究員</span></div></li>
+<li><time>2025 – 2026</time><div>個人事業主<span>SRE、C#、AIエージェントの開発</span></div></li>
+<li><time>2015 – 2024</time><div>Codeer<span>C++・C#の開発とテスト、テクニカルマネージャー</span></div></li>
+<li><time>2005 – 2015</time><div>コナミデジタルエンタテインメント<span>『実況パワフルプロ野球』『プロ野球スピリッツ』などの開発支援、ツール、自動化</span></div></li>
+<li><time>1999 – 2005</time><div>トーセ、クライマックス<span>ゲームプログラマー</span></div></li>
+</ul>
+<p style="margin-top:16px"><a href="https://binnmti.github.io/resume/">詳しい経歴（レジュメ） →</a></p>
+</section>
+
+<section id="contact">
+<h2>// contact</h2>
+<h3 class="title">連絡先</h3>
+<a class="mail" href="mailto:contact@binnmti.net">contact@binnmti.net</a>
+<div class="links">
+<a href="https://github.com/binnmti">GitHub</a>
+<a href="https://x.com/moririring">X</a>
+<a href="https://qiita.com/binnmti">Qiita</a>
+<a href="https://zenn.dev/binnmti">Zenn</a>
+<a href="https://note.com/binnmti/">note</a>
+</div>
+</section>
+
+<footer>© 2026 binnmti</footer>
+</main>
+
+<script>
+// ヒーローの円
+const canvas = document.querySelector("canvas");
+const g = canvas.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let w, h;
+
+function circle() {
+  const x = w * (0.35 + Math.random() * 0.7), y = Math.random() * h;
+  g.strokeStyle = `hsl(${140 + Math.random() * 90} 80% 62% / ${0.08 + 0.3 * x / w})`;
+  g.beginPath();
+  g.arc(x, y, 6 + Math.random() * 60, 0, Math.PI * 2);
+  g.stroke();
+}
+
+function draw() {
+  w = canvas.width = canvas.clientWidth;
+  h = canvas.height = canvas.clientHeight;
+  clearInterval(draw.timer);
+  let n = 0;
+  const max = Math.min(90, w / 12);
+  if (still) while (n++ < max) circle();
+  else draw.timer = setInterval(() => ++n < max ? circle() : clearInterval(draw.timer), 30);
+}
+
+let width = 0;
+new ResizeObserver(() => {
+  if (canvas.clientWidth !== width) { width = canvas.clientWidth; draw(); }
+}).observe(canvas);
+</script>
+</body>
+</html>
