@@ -1,0 +1,76 @@
+@using ChibiCSharp
+@using Microsoft.AspNetCore.Components.Web
+
+<h1>ChibiC#</h1>
+<p>C#で書いた、学習用の小さなC#コンパイラです。コードを書くと、その場でIL（.NETの中間言語）に変わります。<br />今使えるのは、整数の計算と比較、int の変数、if・while・for、関数です。</p>
+
+<div class="samples">
+    @foreach (var (name, code) in Samples.All)
+    {
+        <button class="@(Code == code ? "selected" : "")" @onclick="() => Compile(code)">@name</button>
+    }
+</div>
+
+<div class="panes">
+    <label>C#<textarea value="@Code" @oninput="e => Compile(e.Value?.ToString())" spellcheck="false"></textarea></label>
+    <label>IL<textarea readonly value="@Assembly"></textarea></label>
+</div>
+
+<div class="run">
+    <button @onclick="Run" disabled="@Running">実行する</button>
+    <output>@(Running ? "実行中…" : Result)</output>
+</div>
+
+<details>
+    <summary>どこまで作ったか</summary>
+    <p><a href="https://www.sigbus.info/compilerbook">低レイヤを知りたい人のためのCコンパイラ作成入門</a>の手順を、C#に置きかえて作りました。</p>
+    <ul>
+        <li><input type="checkbox" disabled> ステップ20: sizeof演算子</li>
+        <li><input type="checkbox" disabled> <s>ステップ19: ポインタの加算と減算を実装する</s></li>
+        <li><input type="checkbox" disabled> <s>ステップ18: ポインタ型を導入する</s></li>
+        <li><input type="checkbox" checked disabled> ステップ17: 暗黙の変数定義を廃止して、intというキーワードを導入する</li>
+        <li><input type="checkbox" disabled> <s>ステップ16: 単項&と単項*</s></li>
+        <li><input type="checkbox" checked disabled> ステップ15: 関数の定義に対応する</li>
+        <li><input type="checkbox" checked disabled> ステップ14: 関数の呼び出しに対応する</li>
+        <li><input type="checkbox" checked disabled> ステップ13: ブロック</li>
+        <li><input type="checkbox" checked disabled> ステップ12: 制御構文を足す</li>
+        <li><input type="checkbox" checked disabled> ステップ11：return文</li>
+        <li><input type="checkbox" checked disabled> ステップ10：複数文字のローカル変数</li>
+        <li><input type="checkbox" checked disabled> ステップ9：1文字のローカル変数</li>
+        <li><input type="checkbox" checked disabled> ステップ8: ファイル分割とMakefileの変更</li>
+        <li><input type="checkbox" checked disabled> ステップ7: 比較演算子</li>
+        <li><input type="checkbox" checked disabled> ステップ6：単項プラスと単項マイナス</li>
+        <li><input type="checkbox" checked disabled> ステップ5：四則演算のできる言語の作成</li>
+        <li><input type="checkbox" checked disabled> ステップ4：エラーメッセージを改良</li>
+        <li><input type="checkbox" checked disabled> ステップ3：トークナイザを導入</li>
+        <li><input type="checkbox" checked disabled> ステップ2：加減算のできるコンパイラの作成</li>
+        <li><input type="checkbox" checked disabled> ステップ1：整数1個をコンパイルする言語の作成</li>
+    </ul>
+</details>
+
+<p><a href="https://github.com/binnmti/binnmti.net/tree/main/chibicsharp">GitHub</a>　<a href="https://binnmti.net/#personal">作った人</a></p>
+
+@code {
+    private string Code = "";
+    private string Assembly = "";
+    private string Result = "";
+    private bool Running;
+
+    protected override void OnInitialized() => Compile(Samples.All[0].Code);
+
+    private void Compile(string? code)
+    {
+        Code = code ?? "";
+        Assembly = Compiler.Compile(Code);
+        Result = "";
+    }
+
+    private async Task Run()
+    {
+        Running = true;
+        // 「実行中…」を描いてから動かす
+        await Task.Delay(1);
+        Result = Executer.Run(Assembly);
+        Running = false;
+    }
+}
