@@ -1,18 +1,11 @@
 [
   {
-    "url": "https://osyaberu.com",
-    "image": "img/osyaberu.jpg",
-    "title": "Osyaberu",
-    "text": "AIキャラクターと英語で話し、あとでレポートで間違いの癖を振り返る英会話練習アプリ。招待制のテスト中。",
-    "why": "英語は、話す練習だけはどうしても相手が必要。それならと、AIと話せる仕組みを自分で作って使ってみたのが始まりです。ゲーム開発で身につけたUIのこだわりも詰め込みました。",
-    "tag": "TypeScript · Azure"
-  },
-  {
-    "url": "https://mangayonda.livelypond-a2c6e727.japaneast.azurecontainerapps.io/",
-    "image": "img/mangayonda.jpg",
-    "title": "マンガ読んだ",
-    "text": "昔の漫画から今日の新刊までを並べ、読んだ漫画を1回押すだけで残せるサイト。次に読む巻もわかります。",
-    "tag": "C# · Blazor · Azure"
+    "url": "https://ryusui-mxs-log.binnmti.net",
+    "image": "img/ryusui.jpg",
+    "title": "RYUSUI'S MORNING X SAYS LOG",
+    "text": "清涼院流水さんが毎朝Xに投稿するMXSを、まとめて読み返せるサイト。流水さん公認の非公式ビューアです。",
+    "why": "流水さんが過去に何を書いていたか、Xでは探しづらいと感じていました。そこで、森博嗣さんのWeb日記『MORI LOG ACADEMY』へのオマージュとして、探せるログを作りました。流水さんとは森さんの話で意気投合したこともあり、自分にとって特別な意味を持つサイトです。",
+    "tag": "C# · Azure"
   },
   {
     "url": "https://pinetree.binnmti.net",
@@ -22,6 +15,15 @@
     "why": "ワンページャーという考え方が、初めて聞いたときから自分に合っていました。それを階層で持てるMarkdownエディタが見当たらなかったので、あると便利だなと思って作りました。",
     "tag": "C# · Blazor · Azure"
   },
+  "cryptocalc",
+  {
+    "url": "https://osyaberu.com",
+    "image": "img/osyaberu.jpg",
+    "title": "Osyaberu",
+    "text": "AIキャラクターと英語で話し、あとでレポートで間違いの癖を振り返る英会話練習アプリ。招待制のテスト中。",
+    "why": "英語は、話す練習だけはどうしても相手が必要。それならと、AIと話せる仕組みを自分で作って使ってみたのが始まりです。ゲーム開発で身につけたUIのこだわりも詰め込みました。",
+    "tag": "TypeScript · Azure"
+  },
   {
     "url": "https://blazorchibicsharp.azurewebsites.net",
     "image": "img/chibicsharp.jpg",
@@ -30,15 +32,6 @@
     "why": "キャリアブレイク中の勉強課題です。完成まではいっていませんが、コンパイラができていく工程を覚えたくて、勉強しながら作りました。",
     "tag": "C# · Blazor · Azure"
   },
-  "cryptocalc",
-  {
-    "url": "https://ryusui-mxs-log.binnmti.net",
-    "image": "img/ryusui.jpg",
-    "title": "RYUSUI'S MORNING X SAYS LOG",
-    "text": "清涼院流水さんが毎朝Xに投稿するMXSをまとめて読み返せるサイト。",
-    "why": "朝の時間に読む場所になればと、毎朝5:55に自動で更新し、6時前にはその日の分を読めるようにしました。",
-    "tag": "C# · Azure"
-  },
   {
     "url": "https://binnmti.github.io/lab/japan-migration/",
     "image": "img/map.jpg",
@@ -46,5 +39,12 @@
     "text": "豪雪・家賃・人口・温泉・買い物の条件を地図に重ねて、移住先の候補を絞る。",
     "why": "老後に住む場所として、ほどよい田舎で、都会の要素もある所を探したくて作りました。",
     "tag": "Python · GitHub Pages"
+  },
+  {
+    "url": "https://mangayonda.livelypond-a2c6e727.japaneast.azurecontainerapps.io/",
+    "image": "img/mangayonda.jpg",
+    "title": "マンガ読んだ",
+    "text": "昔の漫画から今日の新刊までを並べ、読んだ漫画を1回押すだけで残せるサイト。次に読む巻もわかります。",
+    "tag": "C# · Blazor · Azure"
   }
 ]
