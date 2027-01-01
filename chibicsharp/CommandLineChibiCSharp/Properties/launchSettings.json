@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "ChibiCSharp": {
+      "commandName": "Project",
+      "commandLineArgs": "\"0!=1\""
+    }
+  }
+}

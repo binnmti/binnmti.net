@@ -1,0 +1,28 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0e14;
+    color: #e6e9ef;
+    font: 16px/1.7 system-ui, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+a {
+    color: #5ee6a8;
+}
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    inset: auto 0 0;
+    padding: 12px 24px;
+    background: #5c1f28;
+}

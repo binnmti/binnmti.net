@@ -6,6 +6,7 @@
 |---|---|
 | `home` | https://binnmti.net |
 | `cryptocalc` | https://cryptocalc.binnmti.net |
+| `chibicsharp` | https://chibicsharp.binnmti.net |
 | `ai-yurume-talk` | https://ai-yurume-talk.binnmti.net |
 | `techdive` | https://techdive.binnmti.net |
 
@@ -19,7 +20,7 @@
 | `build` | フォルダの中で実行するビルドとテスト |
 | `output` | 公開するフォルダ |
 | `deploy` | `swa deploy` に足す引数（任意） |
-| `card` | binnmti.net の一覧に載せる内容。書けば自動で載る。順番は `home/works.json` |
+| `card` | binnmti.net の「個人開発」タブに載せる内容。`why` は作った理由（任意）。書けば自動で載る。順番は `home/works.json` |
 | `skip` | 外す共通処理（今は `"seo"` だけ） |
 
 ## サイトを足す

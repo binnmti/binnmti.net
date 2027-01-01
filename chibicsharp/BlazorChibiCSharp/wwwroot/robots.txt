@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chibicsharp.binnmti.net/sitemap.xml

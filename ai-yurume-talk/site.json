@@ -2,12 +2,5 @@
   "url": "https://ai-yurume-talk.binnmti.net",
   "build": "npm ci && npm ci --prefix api --omit=dev && npm test && npm run build",
   "output": "site",
-  "deploy": "--api-location api --api-language node --api-version 22",
-  "card": {
-    "url": "https://ai-yurume-talk.binnmti.net",
-    "image": "img/yurume.jpg",
-    "title": "AIゆるめトーク",
-    "text": "AIと開発の話をするポッドキャストと、その番組サイト。",
-    "tag": "Node.js · Azure"
-  }
+  "deploy": "--api-location api --api-language node --api-version 22"
 }

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BlazorChibiCSharp/BlazorChibiCSharp.csproj" />
+  <Project Path="ChibiCSharp/ChibiCSharp.csproj" />
+  <Project Path="ChibiCSharpTestProject/ChibiCSharpTestProject.csproj" />
+  <Project Path="CommandLineChibiCSharp/CommandLineChibiCSharp.csproj" />
+</Solution>
