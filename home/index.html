@@ -27,6 +27,7 @@ nav a:hover { color: var(--accent) }
 .me { display: block; width: 112px; height: 112px; border-radius: 50%; margin-top: 24px }
 h1 { font-size: clamp(44px, 10vw, 80px); line-height: 1.15; letter-spacing: .02em; margin: 8px 0 }
 h1 small { display: block; font: 18px var(--mono); color: var(--sub) }
+h1 span { display: inline-block; font-size: 14px }
 .lead { font-size: clamp(18px, 3vw, 24px); max-width: 30em; margin-top: 24px }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
 .circles { border-bottom: 2px dotted var(--accent) }
@@ -51,7 +52,7 @@ a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: tra
 .card img { display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: 0 -24px 20px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line) }
 .card b { font-size: 19px; line-height: 1.5 }
 .card p { color: var(--sub); font-size: 14px; margin: 8px 0 16px }
-.card .why, .podcast .why { border-left: 2px solid var(--accent); padding-left: 12px; margin: 0 0 16px; color: var(--fg); font-size: 14px }
+.card .why { border-left: 2px solid var(--accent); padding-left: 12px; margin: 0 0 16px; color: var(--fg); font-size: 14px }
 .card code { margin-top: auto; font: 12px var(--mono); color: var(--accent) }
 .ico { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
 .games, .feature, .talks, .stats { overflow-wrap: anywhere }
@@ -64,18 +65,15 @@ a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: tra
 .games a::after { content: "\a0→"; color: var(--accent) }
 .games a:hover, .talks a:hover { color: var(--accent) }
 .feature { display: block; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 24px 28px 24px 52px }
-.feature:hover { border-color: var(--accent) }
+a.feature:hover { border-color: var(--accent) }
 .feature b { display: block; font-size: clamp(22px, 4vw, 30px); line-height: 1.4 }
 .feature p { color: var(--sub); font-size: 14px; margin: 12px 0 }
-.feature span { color: var(--accent); font-size: 14px }
+.feature > span { color: var(--accent); font-size: 14px }
 .talks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; list-style: none }
 .talks li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px 16px 48px; font-size: 13px; color: var(--sub) }
 .talks b { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--fg) }
 .talks a::after { content: "\a0→"; color: var(--accent) }
 .more { margin-top: 16px }
-.podcast { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px }
-.podcast img { display: block; width: 100%; height: auto; border-radius: 8px }
-.podcast p { margin-bottom: 20px }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; list-style: none }
 .stats li { border-left: 2px solid var(--accent); padding-left: 44px; font-size: 14px; color: var(--sub) }
 .stats b { display: block; font-size: 22px; color: var(--fg) }
@@ -103,7 +101,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 96px; paddin
 footer a:hover { color: var(--accent) }
 footer span { margin-left: auto }
 @media (min-width: 1100px) { .chips { margin-right: -60px } }
-@media (max-width: 560px) { .podcast { grid-template-columns: 1fr } .card { width: 100% } .history li { grid-template-columns: 1fr } }
+@media (max-width: 560px) { .card { width: 100% } .history li { grid-template-columns: 1fr } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .card { transition: none } }
 </style>
 </head>
@@ -114,6 +112,7 @@ footer span { margin-left: auto }
 <symbol id="i-cap" viewBox="0 0 24 24"><path d="M5 15a7.5 7.5 0 0 1 15 0zM5 15c-2 0-3 1-3 2.5 4 1 9 .5 11-2.5M12.5 7.5V6"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M19 17V3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12v-4H7a2 2 0 0 0-2 2M9 7h6"/></symbol>
 <symbol id="i-slide" viewBox="0 0 24 24"><path d="M3 4h18M5 4v11h14V4M12 15v3M8 21l4-3 4 3M9 11V9M12 11V7M15 11v-1"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M8 21h8"/></symbol>
 <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 4h3l3 11h10l3-8H6"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></symbol>
 <symbol id="i-review" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-4 4v-4H4zM8.5 10l2.5 2.5L15.5 8"/></symbol>
 <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></symbol>
@@ -132,10 +131,10 @@ footer span { margin-left: auto }
 <header>
 <canvas aria-hidden="true"></canvas>
 <div class="wrap">
-<nav><a href="#games">games</a><a href="#book">book</a><a href="#talks">talks</a><a href="#articles">articles</a><a href="#career">career</a><a href="#podcast">podcast</a><a href="#contact">contact</a></nav>
+<nav><a href="#games">games</a><a href="#book">book</a><a href="#talks">talks</a><a href="#podcast">podcast</a><a href="#articles">articles</a><a href="#career">career</a><a href="#contact">contact</a></nav>
 <img class="me" src="img/me.jpg" alt="松井敏の似顔絵">
 <p class="kicker">&gt; hello, world</p>
-<h1>松井 敏<small>Bin Matsui / @binnmti</small></h1>
+<h1>松井 敏<small>Bin Matsui / @binnmti <span>a.k.a. 森理麟</span></small></h1>
 <p class="lead">21歳でプログラムを習い始め、<button class="circles">画面を円だらけにした</button>のが面白すぎて、以来プログラマーです。</p>
 <ul class="chips">
 <li><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>ゲーム開発</li>
@@ -189,6 +188,15 @@ footer span { margin-left: auto }
 <p class="more"><a href="https://www.docswell.com/user/binnmti">発表資料 →</a></p>
 </section>
 
+<section id="podcast">
+<h2>// podcast</h2>
+<h3 class="title">ポッドキャスト</h3>
+<div class="feature">
+<b><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>AIゆるめトーク</b>
+<!-- podcast -->
+</div>
+</section>
+
 <section id="articles">
 <h2>// articles</h2>
 <h3 class="title">反響の大きかった記事</h3>
@@ -231,18 +239,6 @@ footer span { margin-left: auto }
 <h3 class="title">個人で作ったもの</h3>
 <div class="cards">
 <!-- works -->
-</div>
-</section>
-
-<section id="podcast">
-<h2>// podcast</h2>
-<h3 class="title">AIゆるめトーク</h3>
-<div class="podcast">
-<a href="https://ai-yurume-talk.binnmti.net"><img src="img/podcast.jpg" alt="AIゆるめトークのカバー" width="640" height="640"></a>
-<div>
-<p class="why">藪田さんと話す時間を取りたくて、それをログとして残そうと始めました。</p>
-<!-- podcast -->
-</div>
 </div>
 </section>
 </div>
