@@ -1,5 +1,13 @@
 [
   {
+    "url": "https://osyaberu.com",
+    "image": "img/osyaberu.jpg",
+    "title": "Osyaberu",
+    "text": "AIキャラクターと英語で話し、あとでレポートで間違いの癖を振り返る英会話練習アプリ。招待制のテスト中。",
+    "why": "英語は、話す練習だけはどうしても相手が必要。それならと、AIと話せる仕組みを自分で作って使ってみたのが始まりです。ゲーム開発で身につけたUIのこだわりも詰め込みました。",
+    "tag": "TypeScript · Azure"
+  },
+  {
     "url": "https://ryusui-mxs-log.binnmti.net",
     "image": "img/ryusui.jpg",
     "title": "RYUSUI'S MORNING X SAYS LOG",
@@ -16,14 +24,6 @@
     "tag": "C# · Blazor · Azure"
   },
   "cryptocalc",
-  {
-    "url": "https://osyaberu.com",
-    "image": "img/osyaberu.jpg",
-    "title": "Osyaberu",
-    "text": "AIキャラクターと英語で話し、あとでレポートで間違いの癖を振り返る英会話練習アプリ。招待制のテスト中。",
-    "why": "英語は、話す練習だけはどうしても相手が必要。それならと、AIと話せる仕組みを自分で作って使ってみたのが始まりです。ゲーム開発で身につけたUIのこだわりも詰め込みました。",
-    "tag": "TypeScript · Azure"
-  },
   {
     "url": "https://blazorchibicsharp.azurewebsites.net",
     "image": "img/chibicsharp.jpg",
