@@ -1,0 +1,13 @@
+{
+  "url": "https://chibicsharp.binnmti.net",
+  "build": "dotnet workload install wasm-tools && dotnet test ChibiCSharpTestProject && dotnet publish BlazorChibiCSharp -c Release -o publish",
+  "output": "publish/wwwroot",
+  "card": {
+    "url": "https://chibicsharp.binnmti.net",
+    "image": "img/chibicsharp.jpg",
+    "title": "ChibiC#",
+    "text": "C#で書いた、小さなC#コンパイラ。使える文法は一部だけですが、ILに変わる様子を見て、そのまま実行できます。",
+    "why": "キャリアブレイク中の勉強課題です。完成まではいっていませんが、コンパイラができていく工程を覚えたくて、勉強しながら作りました。",
+    "tag": "C# · Blazor · Azure"
+  }
+}
