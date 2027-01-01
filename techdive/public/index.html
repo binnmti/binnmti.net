@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先週のまとめ - TechDive</title>
+  <meta name="description" content="量子コンピュータ・LLM・SREなどの記事と勉強会を毎日集め、AIが選んで週ごとにまとめるサイト">
+  <link rel="canonical" href="https://techdive.binnmti.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://techdive.binnmti.net/">
+  <meta property="og:title" content="TechDive">
+  <meta property="og:description" content="量子コンピュータ・LLM・SREなどの記事と勉強会を毎日集め、AIが選んで週ごとにまとめるサイト">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="content">
+  <div class="d-flex align-items-center gap-3 mb-2 flex-wrap">
+    <h1 class="mb-0">先週のまとめ</h1>
+    <span class="update-notice-badge">📢 概要は週1更新（先週分のまとめ）＋下の「今日のピックアップ」が日替わりになりました</span>
+  </div>
+  <nav class="keyword-tabs d-flex gap-1 mb-3" id="tabs"></nav>
+  <div class="card summary-card mb-4" id="summary"><p class="card-body mb-0">読み込んでいます…</p></div>
+  <div class="action-help-bar d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 small">
+    <div class="help-legend text-muted">
+      <span class="me-2"><span class="legend-icon">📖</span>読了（読んだマーク）</span>
+      <span class="me-2"><span class="legend-icon">📑</span>後で読む（自分用に保存）</span>
+      <span class="me-2"><span class="legend-icon">🤍</span>いいね</span>
+      <span class="me-2"><span class="legend-icon">✕</span>今後表示しない</span>
+    </div>
+    <form class="d-flex gap-3 align-items-center" id="filters">
+      <label class="d-flex align-items-center gap-1" title="読了済みの記事を一覧から隠します"><input type="checkbox" class="form-check-input m-0" name="hideRead">読了を隠す</label>
+      <label class="d-flex align-items-center gap-1" title="後で読むに入れた記事だけを表示"><input type="checkbox" class="form-check-input m-0" name="bookmarkedOnly">後で読むのみ</label>
+      <label class="d-flex align-items-center gap-1" title="非表示にした記事も一時的に表示する"><input type="checkbox" class="form-check-input m-0" name="showHidden">非表示も表示</label>
+    </form>
+  </div>
+  <div class="d-flex align-items-baseline gap-2 flex-wrap mb-2">
+    <h4 class="mb-0"><span class="me-1">✨</span>今日のピックアップ</h4>
+    <span class="daily-pick-badge">🎲 毎日ランダムで選出されます</span>
+    <small class="text-muted ms-auto" id="updated"></small>
+  </div>
+  <div class="row" id="columns"></div>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

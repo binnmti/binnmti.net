@@ -7,6 +7,7 @@
 | `home` | https://binnmti.net |
 | `cryptocalc` | https://cryptocalc.binnmti.net |
 | `ai-yurume-talk` | https://ai-yurume-talk.binnmti.net |
+| `techdive` | https://techdive.binnmti.net |
 
 `main` への push で、全部のサイトをビルドし、SEOチェックをして Azure Static Web Apps へ公開する。
 
