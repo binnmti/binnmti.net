@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://osyaberu.com",
+    "image": "img/osyaberu.jpg",
+    "title": "Osyaberu",
+    "text": "AIキャラクターと英語で話し、あとでレポートで間違いの癖を振り返る英会話練習アプリ。ゲーム開発で身につけたUIのこだわりを詰め込んでいます。招待制のテスト中。",
+    "tag": "TypeScript · Azure"
+  },
+  {
+    "url": "https://pinetree.binnmti.net",
+    "image": "img/pinetree.jpg",
+    "title": "Pinetree",
+    "text": "ブラウザで使える階層型のMarkdownエディタ（ベータ版）。",
+    "tag": "C# · Blazor · Azure"
+  },
+  "cryptocalc",
+  {
+    "url": "https://ryusui-mxs-log.binnmti.net",
+    "image": "img/ryusui.jpg",
+    "title": "RYUSUI'S MORNING X SAYS LOG",
+    "text": "清涼院流水さんが毎朝Xに投稿するMXSをまとめて読み返せるサイト。",
+    "tag": "C# · Azure"
+  },
+  "ai-yurume-talk",
+  {
+    "url": "https://binnmti.github.io/lab/japan-migration/",
+    "image": "img/map.jpg",
+    "title": "日本全国移住計画マップ",
+    "text": "豪雪・家賃・人口・温泉・買い物の条件を地図に重ねて、移住先の候補を絞る。",
+    "tag": "Python · GitHub Pages"
+  }
+]

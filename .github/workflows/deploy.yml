@@ -1,0 +1,53 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test tools/tools.test.js
+      - id: sites
+        run: node tools/sites.js
+
+  site:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.list.outputs.sites) }}
+    name: ${{ matrix.site.dir }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.site.dir }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: ${{ matrix.site.build }}
+        env:
+          APPLICATIONINSIGHTS_CONNECTION_STRING: ${{ secrets.APPLICATIONINSIGHTS_CONNECTION_STRING }}
+      - if: ${{ !contains(matrix.site.skip, 'seo') }}
+        run: node ../tools/check-seo.js ${{ matrix.site.output }}
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: npx -y @azure/static-web-apps-cli@2 deploy ${{ matrix.site.output }} ${{ matrix.site.deploy }} --env production
+        env:
+          SWA_CLI_DEPLOYMENT_TOKEN: ${{ secrets[matrix.site.token] }}

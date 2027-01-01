@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ai-yurume-talk.binnmti.net/sitemap.xml

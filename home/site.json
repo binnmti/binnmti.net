@@ -1,0 +1,5 @@
+{
+  "url": "https://binnmti.net",
+  "build": "node build.js",
+  "output": "dist"
+}

@@ -8,7 +8,7 @@ npm run build                            # site/ にできる
 python -m http.server 8080 -d site       # http://localhost:8080/ で見る
 ```
 
-`master` に push すると、テストのあと公開される（`.github/workflows/deploy.yml`）。Azure の設定（`infra/`）は手元で `terraform apply` する（`subscription_id` を渡す）。サイトや API が新しい設定を使うときは、apply してから push する。
+`main` に push すると、テストのあと公開される（リポジトリ直下の `.github/workflows/deploy.yml`）。Azure の設定（`infra/`）は手元で `terraform apply` する（`subscription_id` を渡す）。サイトや API が新しい設定を使うときは、apply してから push する。
 
 - 回を足す: `episodes/N.md` を置く（`episodes/1.md` と同じ形）。`date` は公開日時、`recorded` は収録日、`recording` は収録方法（`通話録音` か `別録り`）で、収録日の横に出る。`badge` を書くとサイトの右上に札が付く（RSSには出ない）。`image` は各回の絵（1200×630、`public/images/`）で、リンクを貼ったときの画像にもなる。`guid` は省くとページのURLになる。公開したあとは変えない（変えると聴く人に二重に届く）
 - 番組の説明と配信先: `show.json`。`url` のないサービスは「準備中」と出る

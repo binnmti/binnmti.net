@@ -1,0 +1,12 @@
+{
+  "url": "https://cryptocalc.binnmti.net",
+  "build": "dotnet workload install wasm-tools && dotnet test Test && dotnet publish App -c Release -o publish",
+  "output": "publish/wwwroot",
+  "card": {
+    "url": "https://cryptocalc.binnmti.net",
+    "image": "img/cryptocalc.jpg",
+    "title": "CryptoCalc",
+    "text": "仮想通貨と法定通貨を換算できる電卓。サーバーなしで、ブラウザだけで動きます。",
+    "tag": "C# · Blazor · Azure"
+  }
+}

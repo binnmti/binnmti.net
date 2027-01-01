@@ -136,7 +136,7 @@ output "url" {
   value = "https://${azurerm_static_web_app_custom_domain.site.domain_name}"
 }
 
-# サイトをアップロードするときの鍵。GitHub の Secrets の SWA_CLI_DEPLOYMENT_TOKEN に入れる
+# サイトをアップロードするときの鍵。GitHub の Secrets の SWA_TOKEN_AI_YURUME_TALK に入れる
 output "api_key" {
   value     = azurerm_static_web_app.site.api_key
   sensitive = true
