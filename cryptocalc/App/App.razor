@@ -1,0 +1,245 @@
+@implements IDisposable
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+<header>
+    <h1>CryptoCalc</h1>
+    <p>仮想通貨と法定通貨を換算できる電卓</p>
+</header>
+
+<main>
+    <section class="calc">
+        <div class="display">
+            <div class="formula">@(calc.InputedFormula)&nbsp;</div>
+            <div class="number">
+                <span class="value" style="font-size:@FontSize(Input)">@Input</span>
+                <span class="unit">@current?.Symbol</span>
+            </div>
+            <div class="converted">
+                @if (error != "")
+                {
+                    <span class="error">@error</span>
+                }
+                else if (current is not null && other is not null)
+                {
+                    <span>= @Format.Amount(current.Convert(calc.CurrentNumber, other)) @other.Symbol</span>
+                }
+                else
+                {
+                    <span>&nbsp;</span>
+                }
+            </div>
+        </div>
+
+        <div class="keys">
+            @foreach (var key in Keys)
+            {
+                <button type="button" class="@KeyClass(key)" @onclick="() => Press(key)">@key</button>
+            }
+        </div>
+    </section>
+
+    <section class="list">
+        @if (prices is null)
+        {
+            @if (loading)
+            {
+                <p class="status">価格を読み込んでいます…</p>
+            }
+            else
+            {
+                <p class="status error">価格を取得できませんでした。</p>
+                <button type="button" class="reload" @onclick="LoadAsync">もう一度取得</button>
+            }
+        }
+        else
+        {
+            <div class="tools">
+                <label>
+                    表示する通貨
+                    <select value="@legalId" @onchange="ChangeLegalAsync">
+                        @foreach (var x in prices.Currencies)
+                        {
+                            <option value="@x.Id">@x.Name</option>
+                        }
+                    </select>
+                </label>
+                <input type="search" placeholder="名前や記号で探す" aria-label="コインを探す" @bind="search" @bind:event="oninput" />
+            </div>
+            <p class="updated">
+                @if (stale)
+                {
+                    <span class="error">価格を更新できませんでした。</span>
+                }
+                @fetchedAt.ToString("M/d HH:mm") 取得
+                <a href="https://www.coingecko.com/" target="_blank" rel="noopener">Powered by CoinGecko</a>
+                <button type="button" class="reload" disabled="@loading" @onclick="LoadAsync">更新</button>
+            </p>
+            <ul>
+                @foreach (var x in Shown)
+                {
+                    <li @key="x.Id">
+                        <button type="button" class="@(x.Id == current!.Id ? "selected" : "")" @onclick="() => Select(x)">
+                            @if (x.Image != "")
+                            {
+                                <img src="@x.Image" alt="" width="32" height="32" loading="lazy" />
+                            }
+                            else
+                            {
+                                <span class="badge">@x.Id[^3..]</span>
+                            }
+                            <span class="name">
+                                <strong>@x.Name</strong>
+                                <small>@Rate(x)</small>
+                            </span>
+                            <span class="amount">@Format.Amount(current!.Convert(calc.CurrentNumber, x)) <small>@x.Symbol</small></span>
+                        </button>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+</main>
+
+<footer>
+    <details>
+        <summary>ご利用にあたって</summary>
+        <p>価格はCoinGecko APIから取得した参考値で、投資の助言ではありません。価格は大きく変動します。</p>
+        <p>このサイトの利用によって生じた損害について、作者とCoinGeckoは責任を負いません。CoinGecko APIと価格データはCoinGeckoのものです。</p>
+        <p>このサイトは個人情報を集めません。表示する通貨と前回の価格をブラウザ内に保存するだけです。価格の取得ではお使いのブラウザがCoinGeckoに直接接続し、ページはGitHub Pagesで配信しています。</p>
+    </details>
+    <a href="https://github.com/binnmti/CryptoCalc" target="_blank" rel="noopener">GitHub</a>
+    ・<a href="https://x.com/moririring" target="_blank" rel="noopener">@@moririring</a>
+    ・<a href="https://binnmti.net/">binnmti.net</a>
+</footer>
+
+@code {
+    private static readonly string[] Keys =
+    [
+        "C", "☒", "±", "÷",
+        "7", "8", "9", "×",
+        "4", "5", "6", "-",
+        "1", "2", "3", "+",
+        "0", ".", "=",
+    ];
+
+    private record Cache(DateTime At, Market.Prices Prices);
+
+    private readonly Calc calc = new();
+    private Market.Prices? prices;
+    private Asset? current;
+    private string legalId = "legal-JPY";
+    private string search = "";
+    private string error = "";
+    private bool loading;
+    private bool stale;
+    private DateTime fetchedAt;
+    private DotNetObjectReference<App>? self;
+
+    private Asset? Legal => prices?.Currencies.FirstOrDefault(x => x.Id == legalId);
+
+    //表示の下段。通貨を入力中はビットコインに、コインを入力中は表示する通貨に換算する
+    private Asset? other => current?.Id == legalId ? prices?.Coins.FirstOrDefault() : Legal;
+
+    private string Input => calc.Typing != "" ? calc.Typing : Format.Amount(calc.CurrentNumber);
+
+    private IEnumerable<Asset> Shown
+        => new[] { Legal! }.Concat(prices!.Coins)
+            .Where(x => x.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                     || x.Symbol.Contains(search, StringComparison.OrdinalIgnoreCase));
+
+    protected override async Task OnInitializedAsync()
+    {
+        legalId = await JS.InvokeAsync<string?>("localStorage.getItem", "legal") ?? legalId;
+        await LoadAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        self = DotNetObjectReference.Create(this);
+        await JS.InvokeVoidAsync("listenKeys", self);
+    }
+
+    public void Dispose() => self?.Dispose();
+
+    private async Task LoadAsync()
+    {
+        loading = true;
+        stale = false;
+        try
+        {
+            prices = await Market.GetAsync(Http);
+            fetchedAt = DateTime.Now;
+            await JS.InvokeVoidAsync("localStorage.setItem", "prices", JsonSerializer.Serialize(new Cache(fetchedAt, prices)));
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or JsonException)
+        {
+            //CoinGeckoの無料枠は短時間に何度も呼ぶと断られるので、前に取った価格を使う
+            if (prices is null && await JS.InvokeAsync<string?>("localStorage.getItem", "prices") is { } json)
+            {
+                var cache = JsonSerializer.Deserialize<Cache>(json)!;
+                if (DateTime.Now - cache.At < TimeSpan.FromHours(24)) (fetchedAt, prices) = cache;
+            }
+            stale = true;
+        }
+        if (prices is not null)
+        {
+            if (Legal is null) legalId = "legal-JPY";
+            current = prices.Currencies.Concat(prices.Coins).FirstOrDefault(x => x.Id == current?.Id) ?? Legal;
+        }
+        loading = false;
+    }
+
+    private void Press(string key)
+    {
+        error = "";
+        try
+        {
+            calc.Input(key);
+        }
+        catch (ArithmeticException)
+        {
+            calc.Input("C");
+            error = key == "=" ? "計算できません" : "桁が大きすぎます";
+        }
+    }
+
+    [JSInvokable]
+    public void OnKey(string key)
+    {
+        Press(key);
+        StateHasChanged();
+    }
+
+    //一覧から選ぶと、今の金額をその通貨に換算して入力中にする
+    private void Select(Asset target)
+    {
+        if (current is null) return;
+        calc.Change(current.Convert(calc.CurrentNumber, target));
+        current = target;
+    }
+
+    private async Task ChangeLegalAsync(ChangeEventArgs e)
+    {
+        var next = prices!.Currencies.First(x => x.Id == (string)e.Value!);
+        if (current?.Id == legalId) Select(next);
+        legalId = next.Id;
+        await JS.InvokeVoidAsync("localStorage.setItem", "legal", legalId);
+    }
+
+    private string Rate(Asset x)
+        => x.Id == legalId ? x.Symbol : $"1 {x.Symbol} = {Format.Amount(x.Convert(1, Legal!))} {Legal!.Symbol}";
+
+    private static string FontSize(string text)
+        => $"clamp(1.4rem, {Math.Min(3.5, 30.0 / Math.Max(text.Length, 1)):0.##}rem, 3.5rem)";
+
+    private static string KeyClass(string key) => key switch
+    {
+        "=" => "equal",
+        "÷" or "×" or "-" or "+" => "operator",
+        "C" or "☒" or "±" => "function",
+        "0" => "zero",
+        _ => "",
+    };
+}
