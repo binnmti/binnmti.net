@@ -42,6 +42,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 section { padding-top: 72px }
 .panel section:first-child { padding-top: 48px }
 h2 { font: 700 14px var(--mono); color: var(--accent); margin-bottom: 8px }
+.group { margin-bottom: 32px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 700; color: var(--sub) }
 h3.title { font-size: 28px; margin-bottom: 24px }
 .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px }
 .card { width: calc(50% - 8px); overflow: hidden; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 24px 24px; transition: border-color .2s, transform .2s }
@@ -110,7 +111,7 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <ul class="chips">
 <li>ゲーム開発</li><li>C++ / C#</li><li>ツール開発</li><li>CI/CD・自動化</li><li>SRE</li><li>技術書共著</li><li>Microsoft MVP</li>
 </ul>
-<div class="tabs"><a href="#work">仕事</a><a href="#personal">個人開発</a></div>
+<div class="tabs"><a href="#work">経歴と活動</a><a href="#personal">個人開発</a></div>
 </div>
 </header>
 
@@ -118,6 +119,7 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 
 <div class="panel" id="work">
 <section id="games">
+<p class="group">仕事</p>
 <h2>// games</h2>
 <h3 class="title">開発に携わったゲーム</h3>
 <ul class="games">
@@ -128,6 +130,7 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 </section>
 
 <section id="book">
+<p class="group">活動</p>
 <h2>// book</h2>
 <h3 class="title">書いた本</h3>
 <a class="feature" href="https://www.amazon.co.jp/Unity5-3D%E3%82%B2%E3%83%BC%E3%83%A0%E9%96%8B%E7%99%BA%E8%AC%9B%E5%BA%A7-%E3%83%A6%E3%83%8B%E3%83%86%E3%82%A3%E3%81%A1%E3%82%83%E3%82%93%E3%81%A7%E4%BD%9C%E3%82%8B%E6%9C%AC%E6%A0%BC%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B2%E3%83%BC%E3%83%A0-Smart-Developer/dp/4798138223/">
@@ -144,8 +147,8 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <ul class="talks">
 <li>CEDEC 2015<b><a href="https://cedec.cesa.or.jp/2015/session/VA/5847.html">プロ野球スピリッツ2015の3Dフォトスキャン活用事例</a></b></li>
 <li>CEDEC 2015<b><a href="https://cedec.cesa.or.jp/2015/session/PRD/5794.html">インハウス継続的インテグレーションツールによるゲーム運用全般の自動化について</a></b></li>
-<li>.NET Conf 2025 Osaka x Fukuoka x Tokyo<b><a href="https://tfsug.connpass.com/event/373801/">AIにメンタルやられた話</a></b></li>
-<li>meetup app osaka@9（2025）<b><a href="https://meetupapp.connpass.com/event/348237/">C#でC#コンパイラを作っている話</a></b></li>
+<li>CloudNative Days Winter 2026<b><a href="https://cloudnativedays.jp/cndw2026/talks/3177">量子コンピュータを Grafana で監視する — 9割の普通の監視と1割の難しい監視</a></b></li>
+<li>Build with AI Kwansai（2025）<b><a href="https://gdgkwansai.connpass.com/event/346523/">キャリアブレイク中の自己学習でのAIの使い方</a></b></li>
 </ul>
 <p class="more"><a href="https://www.docswell.com/user/binnmti">発表資料 →</a></p>
 </section>
@@ -160,8 +163,9 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 </section>
 
 <section id="career">
+<p class="group">経歴</p>
 <h2>// career</h2>
-<h3 class="title">経歴</h3>
+<h3 class="title">これまでの所属</h3>
 <ul class="history">
 <li><time>2026 –</time><div>大阪大学 量子情報・量子生命研究センター<span>特任研究員</span></div></li>
 <li><time>2025 – 2026</time><div>個人事業主<span>SRE、C#、AIエージェントの開発</span></div></li>
@@ -225,7 +229,7 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 </dialog>
 
 <script>
-// 仕事と個人開発の切り替え
+// 経歴と活動、個人開発の切り替え
 const panels = document.querySelectorAll(".panel");
 const tabs = document.querySelectorAll(".tabs a");
 
