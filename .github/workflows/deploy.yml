@@ -15,6 +15,7 @@ concurrency:
 jobs:
   list:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       sites: ${{ steps.sites.outputs.sites }}
     steps:
@@ -26,6 +27,7 @@ jobs:
   site:
     needs: list
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -48,6 +50,8 @@ jobs:
       - if: ${{ !contains(matrix.site.skip, 'seo') }}
         run: node ../tools/check-seo.js ${{ matrix.site.output }}
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: npx -y @azure/static-web-apps-cli@2 deploy ${{ matrix.site.output }} ${{ matrix.site.deploy }} --env production
+        run: |
+          test -n "$SWA_CLI_DEPLOYMENT_TOKEN" || { echo "::error::Secrets に ${{ matrix.site.token }} がない"; exit 1; }
+          npx -y @azure/static-web-apps-cli@2 deploy ${{ matrix.site.output }} ${{ matrix.site.deploy }} --env production
         env:
           SWA_CLI_DEPLOYMENT_TOKEN: ${{ secrets[matrix.site.token] }}
