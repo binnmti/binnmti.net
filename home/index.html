@@ -62,9 +62,13 @@ h4 { font-size: 18px; margin: 48px 0 12px }
 dialog { margin: auto; padding: 16px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 12px }
 dialog::backdrop { background: rgb(0 0 0 / .7) }
 dialog p { font-size: 13px; color: var(--sub) }
-dialog canvas { display: block; width: min(450px, 100vw - 72px, 75dvh - 135px); margin: 8px auto; outline: 0 }
+dialog canvas { display: block; width: min(450px, 100vw - 72px, 75dvh - 155px); margin: 8px auto; outline: 0 }
+.bar { display: flex; justify-content: space-between; align-items: center }
+.close { width: 40px; height: 40px; margin: -8px -8px -8px 0; font-size: 24px; line-height: 1; color: var(--sub) }
+.close:hover { color: var(--accent) }
 .keys { display: flex; gap: 8px }
-.keys button { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 8px; touch-action: manipulation }
+.keys button { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 6px 0; font-size: 12px; touch-action: manipulation }
+.keys kbd { display: block; font: 14px/1.6 var(--mono); color: var(--accent) }
 footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--sub) }
 @media (max-width: 560px) { .card { width: 100% } .history li { grid-template-columns: 1fr } .me { margin-top: 40px } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .card { transition: none } }
@@ -145,10 +149,14 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 </main>
 
 <dialog aria-label="落ちものパズル">
-<p>ゲーム会社に入って、最初に作ったゲーム。</p>
-<canvas width="450" height="600" tabindex="-1" autofocus></canvas>
+<div class="bar"><p>ゲーム会社に入って、最初に作ったゲーム。</p><button class="close" aria-label="閉じる">×</button></div>
+<canvas width="900" height="1200" tabindex="-1" autofocus></canvas>
 <div class="keys">
-<button data-key="ArrowLeft" aria-label="左へ">←</button><button data-key="ArrowRight" aria-label="右へ">→</button><button data-key="ArrowUp" aria-label="回す">↻</button><button data-key="ArrowDown" aria-label="下へ">↓</button><button data-key=" " aria-label="落とす">⤓</button><button class="close" aria-label="閉じる">×</button>
+<button data-key="ArrowLeft"><kbd>←</kbd>左へ</button>
+<button data-key="ArrowRight"><kbd>→</kbd>右へ</button>
+<button data-key="ArrowUp"><kbd>↑</kbd>回す</button>
+<button data-key="ArrowDown"><kbd>↓</kbd>下へ</button>
+<button data-key=" "><kbd>Space</kbd>落とす</button>
 </div>
 </dialog>
 
