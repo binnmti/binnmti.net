@@ -32,7 +32,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .circles { border-bottom: 2px dotted var(--accent) }
 .circles:hover, .secret:hover { color: var(--accent) }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; list-style: none }
-.chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 2px 14px; font-size: 13px }
+.chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 16px 4px 5px; font-size: 14px; display: flex; align-items: center; gap: 8px }
+.chips .ico { width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: var(--c); stroke: var(--bg); stroke-width: 2 }
+.chips li { --c: #ffc21a }
+.chips li:nth-child(3n + 2) { --c: #5eead4 }
+.chips li:nth-child(3n) { --c: #93c5fd }
 .tabs { display: flex; gap: 8px; margin-top: 40px }
 .tabs a { flex: 1; max-width: 220px; padding: 10px 0; text-align: center; font-size: 18px; font-weight: 700; color: var(--sub); background: var(--panel); border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0 }
 .tabs a:hover { color: var(--accent) }
@@ -52,19 +56,28 @@ a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: tra
 .card p { color: var(--sub); font-size: 14px; margin: 8px 0 16px }
 .card .why, .podcast .why { border-left: 2px solid var(--accent); padding-left: 12px; margin: 0 0 16px; color: var(--fg); font-size: 14px }
 .card code { margin-top: auto; font: 12px var(--mono); color: var(--accent) }
+.ico { flex: none; width: 32px; height: 32px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.games li, .feature, .talks li, .stats li { display: flex; align-items: center; gap: 16px }
+:is(.games, .feature, .talks, .stats) div { min-width: 0; overflow-wrap: anywhere }
 .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; list-style: none }
 .games li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-size: 14px; color: var(--sub) }
-.games b { display: block; margin-bottom: 4px; font-size: 19px; color: var(--fg) }
+.games li { gap: 10px; padding: 20px 14px; font-size: 13px }
+.games .ico { width: 28px; height: 28px }
+.games b { display: block; margin-bottom: 4px; font-size: 16px; color: var(--fg) }
 .games a::after { content: " →"; color: var(--accent) }
 .games a:hover, .talks a:hover { color: var(--accent) }
-.feature { display: block; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 24px 28px }
+.feature { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 24px 28px }
+.feature .ico { width: 72px; height: 96px }
 .feature:hover { border-color: var(--accent) }
 .feature b { display: block; font-size: clamp(22px, 4vw, 30px); line-height: 1.4 }
 .feature p { color: var(--sub); font-size: 14px; margin: 12px 0 }
 .feature span { color: var(--accent); font-size: 14px }
 .talks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; list-style: none }
 .talks li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; font-size: 13px; color: var(--sub) }
-.talks b { display: block; margin-top: 4px; font-size: 17px; line-height: 1.5; color: var(--fg) }
+.talks b { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--fg) }
+.thumb { flex: none; display: grid; place-items: center; width: 96px; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 6px }
+.thumb img { display: block; width: 100%; height: auto }
+.talks .thumb::after { content: none }
 .talks a::after { content: " →"; color: var(--accent) }
 .more { margin-top: 16px }
 .podcast { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px }
@@ -72,9 +85,10 @@ a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: tra
 .podcast p { margin-bottom: 20px }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; list-style: none }
 .stats li { border-left: 2px solid var(--accent); padding-left: 16px; font-size: 14px; color: var(--sub) }
+.stats img { border-radius: 50%; width: 40px; height: 40px }
 .stats b { display: block; font-size: 22px; color: var(--fg) }
 .history { list-style: none }
-.history li { display: grid; grid-template-columns: 9em 1fr; gap: 8px 16px; padding: 16px 0; border-bottom: 1px solid var(--line) }
+.history li { display: grid; grid-template-columns: 9em 32px 1fr; align-items: center; gap: 8px 16px; padding: 16px 0; border-bottom: 1px solid var(--line) }
 .history time { font: 14px/1.9 var(--mono); color: var(--sub) }
 .history span { display: block; font-size: 14px; color: var(--sub) }
 .links { display: flex; flex-wrap: wrap; gap: 8px }
@@ -94,22 +108,45 @@ dialog canvas { display: block; width: min(450px, 100vw - 72px, 75dvh - 155px); 
 .keys button { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 6px 0; font-size: 12px; touch-action: manipulation }
 .keys kbd { display: block; font: 14px/1.6 var(--mono); color: var(--accent) }
 footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--sub) }
-@media (max-width: 560px) { .podcast { grid-template-columns: 1fr } .card { width: 100% } .history li { grid-template-columns: 1fr } }
+@media (max-width: 560px) { .podcast { grid-template-columns: 1fr } .card { width: 100% } .history li { grid-template-columns: 32px 1fr } .history time { grid-column: 1 / -1 } .feature { padding: 20px } .feature .ico { width: 48px; height: 64px } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .card { transition: none } }
 </style>
 </head>
 <body>
+<svg hidden>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 5.3c3 4 3 9.4 0 13.4M18 5.3c-3 4-3 9.4 0 13.4"/></symbol>
+<symbol id="i-bat" viewBox="0 0 24 24"><path d="M3 21l3-3M5 17l2 2L19.5 8A2.5 2.5 0 0 0 16 4.5z"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M5 15a7.5 7.5 0 0 1 15 0zM5 15c-2 0-3 1-3 2.5 4 1 9 .5 11-2.5M12.5 7.5V6"/></symbol>
+<symbol id="i-book" viewBox="0 0 48 64"><path d="M42 54V4H8a4 4 0 0 0-4 4v49a4 4 0 0 0 4 4h34v-7H8a4 4 0 0 0-4 3M11 4v50"/><path d="M26.5 18l9 5v10l-9 5-9-5V23zM17.5 23l9 5 9-5M26.5 28v10"/></symbol>
+<symbol id="i-slide" viewBox="0 0 24 24"><path d="M3 4h18M5 4v11h14V4M12 15v3M8 21l4-3 4 3M9 11V9M12 11V7M15 11v-1"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 4h3l3 11h10l3-8H6"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></symbol>
+<symbol id="i-review" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-4 4v-4H4zM8.5 10l2.5 2.5L15.5 8"/></symbol>
+<symbol id="i-read" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></symbol>
+<symbol id="i-shelf" viewBox="0 0 24 24"><path d="M2 20h20M4 20V5h4v15M8 5h4v15M12 8l3.5-1 4 13M5.5 9h1M9.5 9h1"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8.5 10L5 3h5l2 4 2-4h5l-3.5 7"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><path d="M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM2 19h20M10 8l-2 2 2 2M14 8l2 2-2 2"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M12 12c-2-3-3.5-4.5-6-4.5a4.5 4.5 0 0 0 0 9c2.5 0 4-1.5 6-4.5s3.5-4.5 6-4.5a4.5 4.5 0 0 1 0 9c-2.5 0-4-1.5-6-4.5z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 19zM8 14.5h2l1.5-2.5 2 4 1-1.5H16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 7h10c3 0 5 10 3 11-2 1-3-3-5-3H9c-2 0-3 4-5 3C2 17 4 7 7 7zM8 9.5v3M6.5 11h3M15 11h.01M17 10h.01"/></symbol>
+</svg>
 
 <header>
 <canvas aria-hidden="true"></canvas>
 <div class="wrap">
-<nav><a href="#games">games</a><a href="#book">book</a><a href="#talks">talks</a><a href="#career">career</a><a href="#podcast">podcast</a><a href="#contact">contact</a></nav>
+<nav><a href="#games">games</a><a href="#book">book</a><a href="#talks">talks</a><a href="#articles">articles</a><a href="#career">career</a><a href="#podcast">podcast</a><a href="#contact">contact</a></nav>
 <img class="me" src="img/me.jpg" alt="松井敏の似顔絵">
 <p class="kicker">&gt; hello, world</p>
 <h1>松井 敏<small>Bin Matsui / @binnmti</small></h1>
 <p class="lead">21歳でプログラムを習い始め、<button class="circles">画面を円だらけにした</button>のが面白すぎて、以来プログラマーです。</p>
 <ul class="chips">
-<li>ゲーム開発</li><li>C++ / C#</li><li>ツール開発</li><li>CI/CD・自動化</li><li>SRE</li><li>技術書共著</li><li>Microsoft MVP</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>ゲーム開発</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-laptop"/></svg>C++ / C#</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-loop"/></svg>DevOps</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-cloud"/></svg>インフラ / SRE</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-read"/></svg>技術書共著</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-medal"/></svg>Microsoft MVP</li>
 </ul>
 <div class="tabs"><a href="#work">経歴と活動</a><a href="#personal">個人開発</a></div>
 </div>
@@ -123,9 +160,9 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <h2>// games</h2>
 <h3 class="title">開発に携わったゲーム</h3>
 <ul class="games">
-<li><b><a href="https://www.konami.com/pawa/2016/">実況パワフルプロ野球</a></b>2011〜2016 / PS4・PS3・PS Vitaほか</li>
-<li><b>プロ野球スピリッツ</b>2010〜2015 / PS3・PS Vita・PSPほか</li>
-<li><b>実況パワフルメジャーリーグ</b>MLB POWER PROS / PS2・Wiiほか</li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-ball"/></svg><div><b><a href="https://www.konami.com/pawa/2016/">実況パワフルプロ野球</a></b>2011〜2016 / PS4・PS3・PS Vitaほか</div></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-bat"/></svg><div><b>プロ野球スピリッツ</b>2010〜2015 / PS3・PS Vita・PSPほか</div></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><div><b>実況パワフルメジャーリーグ</b>MLB POWER PROS / PS2・Wiiほか</div></li>
 </ul>
 </section>
 
@@ -134,10 +171,13 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <h2>// book</h2>
 <h3 class="title">書いた本</h3>
 <a class="feature" href="https://www.amazon.co.jp/Unity5-3D%E3%82%B2%E3%83%BC%E3%83%A0%E9%96%8B%E7%99%BA%E8%AC%9B%E5%BA%A7-%E3%83%A6%E3%83%8B%E3%83%86%E3%82%A3%E3%81%A1%E3%82%83%E3%82%93%E3%81%A7%E4%BD%9C%E3%82%8B%E6%9C%AC%E6%A0%BC%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B2%E3%83%BC%E3%83%A0-Smart-Developer/dp/4798138223/">
+<svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>
+<div>
 <b>Unity5 3Dゲーム開発講座</b>
 ユニティちゃんで作る本格アクションゲーム
 <p>7人での共著で、C#の部分を担当しました（森理麟名義）。2015年、翔泳社。</p>
 <span>Amazonで見る →</span>
+</div>
 </a>
 </section>
 
@@ -145,20 +185,31 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <h2>// talks</h2>
 <h3 class="title">登壇（抜粋）</h3>
 <ul class="talks">
-<li>CEDEC 2015<b><a href="https://cedec.cesa.or.jp/2015/session/VA/5847.html">プロ野球スピリッツ2015の3Dフォトスキャン活用事例</a></b></li>
-<li>CEDEC 2015<b><a href="https://cedec.cesa.or.jp/2015/session/PRD/5794.html">インハウス継続的インテグレーションツールによるゲーム運用全般の自動化について</a></b></li>
-<li>CloudNative Days Winter 2026<b><a href="https://cloudnativedays.jp/cndw2026/talks/3177">量子コンピュータを Grafana で監視する — 9割の普通の監視と1割の難しい監視</a></b></li>
-<li>Build with AI Kwansai（2025）<b><a href="https://gdgkwansai.connpass.com/event/346523/">キャリアブレイク中の自己学習でのAIの使い方</a></b></li>
+<li><a class="thumb" href="https://www.docswell.com/s/binnmti/KVJWRP-2026-11-20-075351"><img src="img/slide-grafana.jpg" alt="「量子コンピュータを Grafana で監視する — 9割の普通の監視と1割の難しい監視」の資料" width="320" height="180"></a><div>CloudNative Days Winter 2026<b><a href="https://cloudnativedays.jp/cndw2026/talks/3177">量子コンピュータを Grafana で監視する — 9割の普通の監視と1割の難しい監視</a></b><a href="https://www.docswell.com/s/binnmti/KVJWRP-2026-11-20-075351">資料</a></div></li>
+<li><a class="thumb" href="https://www.docswell.com/s/binnmti/5N13LD-2025-04-19-155704"><img src="img/slide-careerbreak.jpg" alt="「キャリアブレイク中の自己学習でのAIの使い方」の資料" width="320" height="180"></a><div>Build with AI Kwansai（2025）<b><a href="https://gdgkwansai.connpass.com/event/346523/">キャリアブレイク中の自己学習でのAIの使い方</a></b><a href="https://www.docswell.com/s/binnmti/5N13LD-2025-04-19-155704">資料</a></div></li>
+<li><span class="thumb"><svg class="ico" aria-hidden="true"><use href="#i-slide"/></svg></span><div>CEDEC 2015<b><a href="https://cedec.cesa.or.jp/2015/session/PRD/5794.html">インハウス継続的インテグレーションツールによるゲーム運用全般の自動化について</a></b></div></li>
+<li><span class="thumb"><svg class="ico" aria-hidden="true"><use href="#i-slide"/></svg></span><div>CEDEC 2015<b><a href="https://cedec.cesa.or.jp/2015/session/VA/5847.html">プロ野球スピリッツ2015の3Dフォトスキャン活用事例</a></b><a href="https://cedil.cesa.or.jp/cedil_sessions/view/1321">資料（CEDiL、要ログイン）</a></div></li>
 </ul>
 <p class="more"><a href="https://www.docswell.com/user/binnmti">発表資料 →</a></p>
+</section>
+
+<section id="articles">
+<h2>// articles</h2>
+<h3 class="title">反響の大きかった記事</h3>
+<ul class="talks">
+<li><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><div>note・2024年・スキ80以上<b><a href="https://note.com/binnmti/n/n5c17200c5581">イオンで一番お得に買い物するにはどうすれば良いかという質問は沼</a></b></div></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-review"/></svg><div>Zenn・2023年・いいね200以上<b><a href="https://zenn.dev/binnmti/articles/7e3690ebe80951">特に個人開発者向け！CodeRabbit(自動レビューツール)を使えばコードの健康まで得られることに気づいた話</a></b></div></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-read"/></svg><div>note・2022年<b><a href="https://note.com/binnmti/n/n3e15323052ab">技術書を集中して読むために新たに始めた方法が自分にクリティカルヒットした</a></b><a href="https://www.docswell.com/s/binnmti/KN1L8E-2024-10-09-152415">資料（13万回以上表示）</a></div></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-shelf"/></svg><div>Qiita・2019年・いいね200以上<b><a href="https://qiita.com/binnmti/items/84d48766f5068ec8d06b">10万冊近いマンガのタイトルから巻数を取得する関数、巻数関数を作ったら思ったよりかなり大変だった話</a></b></div></li>
+</ul>
 </section>
 
 <section id="activity">
 <h2>// community</h2>
 <h3 class="title">コミュニティ</h3>
 <ul class="stats">
-<li><b>C#読書会 主催</b>10年で200回以上、参加者は300人超。<br><a href="https://cs-reading.connpass.com/">connpass →</a></li>
-<li><b>Microsoft MVP</b>2012年から受賞。Developer Technologies分野。</li>
+<li><img class="ico" src="img/cs-reading.png" alt="" width="96" height="96"><div><b>C#読書会 主催</b>10年で200回以上、参加者は300人超。<br><a href="https://cs-reading.connpass.com/">connpass →</a></div></li>
+<li><svg class="ico" aria-hidden="true"><use href="#i-medal"/></svg><div><b>Microsoft MVP</b>2012年から受賞。Developer Technologies分野。</div></li>
 </ul>
 </section>
 
@@ -167,11 +218,11 @@ footer { margin-top: 96px; padding: 32px 0; border-top: 1px solid var(--line); f
 <h2>// career</h2>
 <h3 class="title">これまでの所属</h3>
 <ul class="history">
-<li><time>2026 –</time><div>大阪大学 量子情報・量子生命研究センター<span>特任研究員</span></div></li>
-<li><time>2025 – 2026</time><div>個人事業主<span>SRE、C#、AIエージェントの開発</span></div></li>
-<li><time>2015 – 2024</time><div>Codeer<span>C++・C#の開発とテスト、テクニカルマネージャー</span></div></li>
-<li><time>2005 – 2015</time><div>コナミデジタルエンタテインメント<span>『実況パワフルプロ野球』『プロ野球スピリッツ』などのゲーム開発。開発ツールの制作と自動化も担当</span></div></li>
-<li><time>1999 – 2005</time><div>トーセ、クライマックス<span><button class="secret">ゲームプログラマー</button></span></div></li>
+<li><time>2026 –</time><svg class="ico" aria-hidden="true"><use href="#i-chip"/></svg><div>大阪大学 量子情報・量子生命研究センター<span>特任研究員</span></div></li>
+<li><time>2025 – 2026</time><svg class="ico" aria-hidden="true"><use href="#i-laptop"/></svg><div>個人事業主<span>SRE、C#、AIエージェントの開発</span></div></li>
+<li><time>2015 – 2024</time><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><div>Codeer<span>C++・C#の開発とテスト、テクニカルマネージャー</span></div></li>
+<li><time>2005 – 2015</time><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg><div>コナミデジタルエンタテインメント<span>『実況パワフルプロ野球』『プロ野球スピリッツ』などのゲーム開発。開発ツールの制作と自動化も担当</span></div></li>
+<li><time>1999 – 2005</time><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg><div>トーセ、クライマックス<span><button class="secret">ゲームプログラマー</button></span></div></li>
 </ul>
 <p class="more"><a href="https://binnmti.github.io/resume/">詳しい経歴（レジュメ） →</a></p>
 </section>
