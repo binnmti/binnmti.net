@@ -20,6 +20,13 @@
     "text": "ブラウザで使える階層型のMarkdownエディタ（ベータ版）。",
     "tag": "C# · Blazor · Azure"
   },
+  {
+    "url": "https://blazorchibicsharp.azurewebsites.net",
+    "image": "img/chibicsharp.jpg",
+    "title": "ChibiC#",
+    "text": "C#で書いた、学習用の小さなC#コンパイラ。整数の計算や関数など一部の文法だけですが、ILに変わる様子を見て、そのまま実行できます。",
+    "tag": "C# · Blazor · Azure"
+  },
   "cryptocalc",
   {
     "url": "https://ryusui-mxs-log.binnmti.net",
