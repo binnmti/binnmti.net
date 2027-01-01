@@ -7,6 +7,13 @@
     "tag": "TypeScript · Azure"
   },
   {
+    "url": "https://mangayonda.livelypond-a2c6e727.japaneast.azurecontainerapps.io/",
+    "image": "img/mangayonda.jpg",
+    "title": "マンガ読んだ",
+    "text": "昔の漫画から今日の新刊までを並べ、読んだ漫画を1回押すだけで残せるサイト。次に読む巻もわかります。",
+    "tag": "C# · Blazor · Azure"
+  },
+  {
     "url": "https://pinetree.binnmti.net",
     "image": "img/pinetree.jpg",
     "title": "Pinetree",
