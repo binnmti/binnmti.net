@@ -1,0 +1,14 @@
+{
+  "url": "https://techdive.binnmti.net",
+  "build": "npm ci --prefix api --omit=dev && npm test",
+  "output": "public",
+  "deploy": "--api-location api --api-language node --api-version 22",
+  "card": {
+    "url": "https://techdive.binnmti.net",
+    "image": "img/techdive.jpg",
+    "title": "TechDive",
+    "text": "技術ニュース・記事・論文・勉強会を毎日集め、AIが選んで週ごとにまとめるサイト。",
+    "why": "SRE的な立場になったとき、記事を読んで勉強していこうと思って作りました。何か月かは毎日見続けていました。",
+    "tag": "JavaScript · C# · Azure"
+  }
+}
