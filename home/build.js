@@ -9,7 +9,7 @@ const podcast = `<p>${show.tagline}。${show.about}</p>
 <a class="listen" href="${show.url}">番組サイトで聴く</a>
 ${show.services.filter(x => x.name !== 'RSS').map(x => `<a href="${x.url}">${x.name}</a>`).join('\n')}
 </div>`;
-const card = x => `<a class="card" href="${x.url}"><img src="${x.image}" alt="" width="1200" height="750"><b>${x.title}</b><p>${x.text}</p>${x.why ? `<p class="why">${x.why}</p>` : ''}<code>${x.tag}</code></a>`;
+const card = x => `<a class="card" href="${x.url}"><img src="${x.image}" alt="" width="1200" height="750"><b>${x.title}${x.monorepo ? ' <small>monorepo</small>' : ''}</b><p>${x.text}</p>${x.why ? `<p class="why">${x.why}</p>` : ''}<code>${x.tag}</code></a>`;
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');

@@ -25,6 +25,10 @@ test('一覧は works の順に並べ、載っていないサイトは後ろに�
   assert.deepEqual(cards([{ title: 'X' }, 'b'], sites).map(x => x.title), ['X', 'B', 'A']);
 });
 
+test('モノレポにあるサイトのカードにだけ印を付ける', () => {
+  assert.deepEqual(cards([{ title: 'X' }], [{ dir: 'a', card: { title: 'A' } }]).map(x => !!x.monorepo), [false, true]);
+});
+
 test('どのサイトも build と test を書いている', () => {
   assert.deepEqual(sites.filter(x => !x.build || !x.test).map(x => x.dir), []);
 });
