@@ -28,7 +28,7 @@ nav a:hover, h1 a:hover { color: var(--accent) }
 h1 { font-size: clamp(44px, 10vw, 80px); line-height: 1.15; letter-spacing: .02em; margin: 8px 0 }
 h1 small { display: block; font: 18px var(--mono); color: var(--sub) }
 h1 span { display: inline-block; font-size: 14px }
-.lead { font-size: clamp(18px, 3vw, 24px); max-width: 30em; margin-top: 24px }
+.lead { font-size: clamp(18px, 3vw, 24px); max-width: 36em; margin-top: 24px }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
 .circles { border-bottom: 2px dotted var(--accent) }
 .circles:hover, .secret:hover { color: var(--accent) }
@@ -64,11 +64,11 @@ a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: tra
 .games b { display: block; margin-bottom: 4px; font-size: 16px; color: var(--fg) }
 .games a::after { content: "\a0→"; color: var(--accent) }
 .games a:hover, .talks a:hover { color: var(--accent) }
-.feature { display: block; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 24px 28px 24px 52px }
+.feature { display: block; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 20px 28px 20px 48px; font-size: 14px }
 a.feature:hover { border-color: var(--accent) }
-.feature b { display: block; font-size: clamp(22px, 4vw, 30px); line-height: 1.4 }
-.feature p { color: var(--sub); font-size: 14px; margin: 12px 0 }
-.feature > span { color: var(--accent); font-size: 14px }
+.feature b { display: block; font-size: 16px }
+.feature p { color: var(--sub); margin: 8px 0 }
+.feature > span { color: var(--accent) }
 .talks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; list-style: none }
 .talks li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px 16px 48px; font-size: 13px; color: var(--sub) }
 .talks b { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--fg) }
@@ -76,7 +76,7 @@ a.feature:hover { border-color: var(--accent) }
 .more { margin-top: 16px }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; list-style: none }
 .stats li { border-left: 2px solid var(--accent); padding-left: 44px; font-size: 14px; color: var(--sub) }
-.stats b { display: block; font-size: 22px; color: var(--fg) }
+.stats b { display: block; font-size: 16px; color: var(--fg) }
 .history { list-style: none }
 .history li { display: grid; grid-template-columns: 9em 1fr; gap: 8px 16px; padding: 16px 0; border-bottom: 1px solid var(--line) }
 .history time { font: 14px/1.9 var(--mono); color: var(--sub) }
@@ -135,7 +135,7 @@ footer span { margin-left: auto }
 <img class="me" src="img/me.jpg" alt="松井敏の似顔絵">
 <p class="kicker">&gt; hello, world</p>
 <h1>松井 敏<small>Bin Matsui / @binnmti <span>a.k.a. 森理 麟 / <a href="https://x.com/moririring">@moririring</a></span></small></h1>
-<p class="lead">21歳でプログラムを習い始め、<button class="circles">画面を円だらけにした</button>のが面白すぎて、以来プログラマーです。</p>
+<p class="lead">21歳でゲーム専門学校でプログラムを始めて、<button class="circles">画面を円だらけにした</button>のが面白すぎて、以来、ずっとプログラマーです。</p>
 <ul class="chips">
 <li><svg class="ico" aria-hidden="true"><use href="#i-pad"/></svg>ゲーム開発</li>
 <li><svg class="ico" aria-hidden="true"><use href="#i-laptop"/></svg>C++ / C#</li>
