@@ -1,6 +1,7 @@
 {
   "url": "https://techdive.binnmti.net",
-  "build": "npm ci --prefix api --omit=dev && npm test",
+  "build": "npm ci --prefix api --omit=dev",
+  "test": "npm test",
   "output": "public",
   "deploy": "--api-location api --api-language node --api-version 22",
   "card": {

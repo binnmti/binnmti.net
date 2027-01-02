@@ -1,6 +1,7 @@
 {
   "url": "https://ai-yurume-talk.binnmti.net",
-  "build": "npm ci && npm ci --prefix api --omit=dev && npm test && npm run build",
+  "build": "npm ci && npm ci --prefix api --omit=dev && npm run build",
+  "test": "npm test",
   "output": "site",
   "deploy": "--api-location api --api-language node --api-version 22"
 }

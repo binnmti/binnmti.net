@@ -1,6 +1,7 @@
 {
   "url": "https://cryptocalc.binnmti.net",
-  "build": "dotnet workload install wasm-tools && dotnet test Test && dotnet publish App -c Release -o publish",
+  "build": "dotnet workload install wasm-tools && dotnet publish App -c Release -o publish",
+  "test": "dotnet test Test",
   "output": "publish/wwwroot",
   "card": {
     "url": "https://cryptocalc.binnmti.net",
