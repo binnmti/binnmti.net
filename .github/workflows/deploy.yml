@@ -47,9 +47,10 @@ jobs:
       - run: ${{ matrix.site.build }}
         env:
           APPLICATIONINSIGHTS_CONNECTION_STRING: ${{ secrets.APPLICATIONINSIGHTS_CONNECTION_STRING }}
+      - run: ${{ matrix.site.test }}
       - if: ${{ !contains(matrix.site.skip, 'seo') }}
         run: node ../tools/check-seo.js ${{ matrix.site.output }}
-      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !contains(matrix.site.skip, 'deploy')
         run: |
           test -n "$SWA_CLI_DEPLOYMENT_TOKEN" || { echo "::error::Secrets に ${{ matrix.site.token }} がない"; exit 1; }
           npx -y @azure/static-web-apps-cli@2 deploy ${{ matrix.site.output }} ${{ matrix.site.deploy }} --env production

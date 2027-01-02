@@ -1,6 +1,7 @@
 {
   "url": "https://chibicsharp.binnmti.net",
-  "build": "dotnet workload install wasm-tools && dotnet test ChibiCSharpTestProject && dotnet publish BlazorChibiCSharp -c Release -o publish",
+  "build": "dotnet workload install wasm-tools && dotnet publish BlazorChibiCSharp -c Release -o publish",
+  "test": "dotnet test ChibiCSharpTestProject",
   "output": "publish/wwwroot",
   "card": {
     "url": "https://chibicsharp.binnmti.net",

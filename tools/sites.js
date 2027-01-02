@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-// site.json を置いたフォルダがサイト。テスト・SEOチェック・公開は、skip に書かない限り全部に付く
+// site.json を置いたフォルダがサイト。ビルドとテストは必ず、SEOチェックと公開は skip に書かない限り付く
 export const sites = readdirSync(root)
   .filter(dir => existsSync(`${root}/${dir}/site.json`))
   .map(dir => ({
